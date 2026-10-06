@@ -56,8 +56,8 @@ function Programs() {
         </div>
       </section>
 
-      <MethodologySection />
       <ProgramShowcase />
+      <MethodologySection />
       <EventsSection />
 
       {/* FAQ */}

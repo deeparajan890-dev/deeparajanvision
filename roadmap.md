@@ -8,5 +8,6 @@
 
 - [x] Replace program tiers with Ascenders and Apex Champions; move Launchpad into Events.
 - [x] Add reference-style Events presentation using the existing Career Launchpad event.
-- [ ] Confirm additional event names, frequency, duration, dates and registration links — awaiting Deepa's details.
+- [x] Add Income Path Bootcamps (monthly), GenAI Bootcamps (quarterly) and City and Coffee meetups (every 6 months) to Events.
+- [ ] Confirm remaining event details: durations, formats (online/in-person), audiences, dates and registration links — awaiting Deepa's details.
 - [x] Apply official six methodology steps and upload portrait, logo, and favicon.

@@ -195,6 +195,18 @@
     linear-gradient(180deg, var(--navy), var(--navy-deep));
 }
 
+/* Editorial first screen inspired by luxury personal-brand sites. */
+@utility hero-stage {
+  background:
+    radial-gradient(58% 72% at 68% 48%, color-mix(in oklab, var(--navy-card) 38%, transparent), transparent 74%),
+    linear-gradient(110deg, var(--navy-deep), var(--navy) 58%, var(--navy-deep));
+}
+
+@utility portrait-frame {
+  border-radius: 0;
+  box-shadow: 34px 34px 0 -33px var(--gold);
+}
+
 /* Hairline gold divider with a center gem */
 @utility gold-rule {
   height: 1px;

@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import {
   Accordion,
@@ -37,21 +38,37 @@ function Programs() {
   return (
     <Layout>
       {/* Hero */}
-      <section className="jewel-stage text-cream">
-        <div className="mx-auto max-w-[900px] px-4 py-20 text-center sm:px-6">
+      <section className="jewel-stage relative overflow-hidden text-cream">
+        <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/3 h-[420px] w-[820px] max-w-full -translate-x-1/2 -translate-y-1/2 rounded-full bg-plum-soft/30 blur-[120px]" />
+        <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[26%] h-[260px] w-[420px] max-w-full -translate-x-1/2 rounded-full bg-gold/10 blur-[100px]" />
+        <div className="relative mx-auto flex max-w-[1000px] flex-col items-center px-4 py-24 text-center sm:px-6">
           <p className="gold-kicker justify-center"><span className="gold-kicker-line" />Programs<span className="gold-kicker-line" /></p>
-          <h1 className="mt-7 font-serif text-4xl font-bold leading-tight sm:text-6xl">
-            Your <span className="text-gold">Transformation</span> Journey
+          <h1 className="mt-8 font-serif text-5xl font-bold leading-[1.05] sm:text-7xl">
+            Your <span className="font-medium italic text-gold">Transformation</span>
+            <br />
+            <span className="bg-gradient-to-b from-cream to-pearl/45 bg-clip-text text-transparent">Journey</span>
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-pearl/65">
-            Upskill yourself and become the top 10% in your industry. The BlueChip journey moves you from where you are to career breakthrough — one proven step at a time.
+          <p className="mx-auto mt-8 max-w-2xl text-lg font-light leading-relaxed text-pearl/70">
+            Upskill yourself and become the <span className="font-medium text-pearl">top 10%</span> in your industry. The BlueChip journey moves you from where you are to career breakthrough — one proven step at a time.
           </p>
-          <div className="mx-auto mt-10 flex max-w-2xl flex-wrap items-center justify-center gap-2 text-sm text-pearl/70 sm:gap-4">
-            <span className="rounded-full border border-gold/30 bg-ink/30 px-4 py-2">1. See where you stand</span>
-            <span aria-hidden="true" className="text-gold/60">→</span>
-            <span className="rounded-full border border-gold/30 bg-ink/30 px-4 py-2">2. Build your edge</span>
-            <span aria-hidden="true" className="text-gold/60">→</span>
-            <span className="rounded-full border border-gold/30 bg-ink/30 px-4 py-2">3. Accelerate with AI</span>
+          <div className="relative mt-14 flex flex-wrap items-center justify-center gap-4 md:flex-nowrap md:gap-0">
+            <div aria-hidden="true" className="absolute left-0 right-0 top-1/2 hidden h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-navy-card/60 to-transparent md:block" />
+            {[
+              { phase: "Phase 01", label: "See where you stand" },
+              { phase: "Phase 02", label: "Build your edge" },
+              { phase: "Phase 03", label: "Accelerate with AI" },
+            ].map((step, i) => (
+              <div key={step.phase} className="relative flex items-center">
+                <div className={`z-10 flex flex-col items-center gap-1 rounded-xl border px-7 py-4 backdrop-blur-md transition-colors duration-500 ${i === 1 ? "scale-110 border-gold/40 bg-navy-deep/60" : "border-cream/10 bg-navy-deep/40 hover:border-gold/30"}`}>
+                  <span className="text-[10px] font-bold uppercase text-gold/80">{step.phase}</span>
+                  <span className={`whitespace-nowrap ${i === 1 ? "text-base font-semibold text-cream" : "text-sm font-medium text-pearl/75"}`}>{step.label}</span>
+                </div>
+                {i < 2 && <ArrowRight aria-hidden="true" className="z-0 mx-1 hidden w-5 shrink-0 text-gold/40 md:block" />}
+              </div>
+            ))}
+          </div>
+          <div aria-hidden="true" className="mt-16 flex flex-col items-center opacity-30">
+            <div className="h-12 w-px bg-gradient-to-b from-gold/60 to-transparent" />
           </div>
         </div>
       </section>

@@ -1,0 +1,196 @@
+// ============================================================
+// Deepa Rajan — all site copy, links and settings live here.
+// Fill in the empty strings below; any element whose value is
+// empty hides itself automatically.
+// ============================================================
+
+export const LINKS = {
+  LAUNCHPAD_URL: "", // BlueChip Career Launchpad registration
+  DIAGNOSIS_URL: "", // Career Clarity Diagnosis
+  DIAMOND_URL: "https://bluechipdiamondelite.lovable.app",
+  ASCENDERS_URL: "",
+  WHATSAPP_URL: "",
+  CONTACT_EMAIL: "",
+  FORM_WEBHOOK_URL: "",
+  NEXT_LAUNCHPAD_DATE: "", // e.g. "Monday, 12 October, 7:30 PM IST". Leave blank to hide.
+  RESPONSE_TIME: "1 to 2 working days",
+  LINKEDIN_URL: "",
+  INSTAGRAM_URL: "",
+  YOUTUBE_URL: "",
+  PRIVACY_URL: "",
+  TERMS_URL: "",
+  REFUND_URL: "",
+};
+
+export const PIXEL_ID = ""; // Meta Pixel ID. Leave blank to disable.
+
+export const SITE = {
+  name: "Deepa Rajan",
+  title: "AI Career Strategist & Coach",
+  badge: "India's Recruiter-Turned-AI Career Strategist",
+  domain: "deeparajan.com",
+  city: "Bengaluru",
+  bio: "Career coaching for mid-to-senior professionals from India's Recruiter-Turned-AI Career Strategist.",
+};
+
+export const HERO = {
+  eyebrow: "AI CAREER STRATEGIST & COACH",
+  headline: "Become the professional AI cannot replace.",
+  subhead:
+    "I spent 20+ years in corporate recruitment and L&D. Now I help mid-to-senior professionals use AI and strategy to become irreplaceable.",
+};
+
+export const STATS = [
+  "20+ years in recruitment and L&D",
+  "3,000+ professionals trained",
+  "1,000+ member community",
+  "Experience at Kelly OCG, Coca-Cola and Tata",
+];
+
+export const METHOD = [
+  {
+    title: "Persona",
+    text: "Know exactly who you are in the market and who needs you.",
+  },
+  {
+    title: "Positioning",
+    text: "Say it so recruiters and leaders understand your value in seconds.",
+  },
+  {
+    title: "Power",
+    text: "Build visibility, conversations and opportunities that keep coming.",
+  },
+];
+
+export const FRAMEWORKS = [
+  "R.E.C.R.U.I.T Framework™",
+  "BlueChip Positioning Pyramid™",
+  "Recruiter Signal Radar™",
+  "Visibility Multiplier Flywheel™",
+];
+
+export const PROGRAMS = [
+  {
+    name: "BlueChip Career Launchpad",
+    tagline: "A live session to see where you stand and what to do next.",
+    who: "Professionals who want clarity on where they stand.",
+    gets: "A live session on positioning, visibility and next steps.",
+    outcome: "A clear picture of your market value and your next move.",
+    cta: "Reserve My Seat →",
+    urlKey: "LAUNCHPAD_URL" as const,
+  },
+  {
+    name: "BlueChip Ascenders",
+    tagline:
+      "Your foundation. A structured journey and community to build your positioning, visibility and interview confidence.",
+    who: "Professionals ready to build a strong foundation.",
+    gets: "Structured modules, workbooks, a community and a 90-day blueprint.",
+    outcome: "A positioning and visibility system that works while you work.",
+    cta: "Learn more",
+    urlKey: "ASCENDERS_URL" as const,
+  },
+  {
+    name: "BlueChip Diamond Elite (Apex)",
+    tagline:
+      "The implementation fast track. A system and a tribe to build your next career and income chapter faster with AI.",
+    who: "Experienced professionals ready to implement faster.",
+    gets: "A connected system with engines, CareerOS, a Control Center, community and accountability.",
+    outcome: "Your next career and income chapter, built faster with AI.",
+    cta: "Explore Diamond Elite",
+    urlKey: "DIAMOND_URL" as const,
+  },
+];
+
+export const RESULTS = [
+  { name: "Harshvardhan Patel", result: "225% hike", context: "in 32 days", quote: "" },
+  { name: "Abhinay Shanmukh", result: "103% hike", context: "in 45 days. Oracle to JP Morgan.", quote: "" },
+  { name: "Jignesh Lukka", result: "56% hike", context: "and a Director promotion", quote: "" },
+  { name: "Manogna Prizzy", result: "3 interviews", context: "in 2 weeks", quote: "" },
+];
+
+export const HOME_FAQ = [
+  {
+    q: "Who do you work with?",
+    a: "Mid-to-senior working professionals in India who want to grow, switch or lead with confidence in an AI market.",
+  },
+  {
+    q: "Where do I start?",
+    a: "With the BlueChip Career Launchpad or the Career Clarity Diagnosis.",
+  },
+  {
+    q: "Do you guarantee a job or a hike?",
+    a: "No. Outcomes depend on your effort, profile, experience and market conditions.",
+  },
+  {
+    q: "Are you a placement agency?",
+    a: "No. This is coaching, tools and community.",
+  },
+  {
+    q: "Can I join while working full time?",
+    a: "Yes. Programs are built around working professionals.",
+  },
+  {
+    q: "How do I contact you?",
+    a: "Through the contact page. I reply to every genuine enquiry.",
+  },
+];
+
+export const PROGRAMS_FAQ = [
+  {
+    q: "Which program is right for me?",
+    a: "Start with the BlueChip Career Launchpad. It shows you where you stand and which level fits you next.",
+  },
+  {
+    q: "What if I am unsure?",
+    a: "Take the Career Clarity Diagnosis. It gives you a scorecard of where your career stands today.",
+  },
+  {
+    q: "Do you guarantee results?",
+    a: "No. Outcomes depend on your effort, profile, experience and market conditions.",
+  },
+  {
+    q: "Is this a placement service?",
+    a: "No. This is coaching, tools and community.",
+  },
+];
+
+export const ABOUT_STORY = [
+  {
+    heading: "The hiring side",
+    text: "Twenty years inside corporate recruitment and L&D. I sat across the table from thousands of profiles. I know what gets a person shortlisted and what gets them ignored.",
+  },
+  {
+    heading: "The pattern",
+    text: "Strong professionals kept losing to people who were simply easier to see. Not more talented. More visible. That pattern never left me.",
+  },
+  {
+    heading: "The shift",
+    text: "AI changed what the market values. Tasks went to machines. Judgment, influence and leadership stayed human. I rebuilt my coaching around that truth.",
+  },
+  {
+    heading: "BlueChip Circle",
+    text: "A community and a system so working professionals do not have to figure it out alone. That is why I built it.",
+  },
+];
+
+export const TIMELINE = [
+  { company: "Kelly OCG", line: "Corporate recruitment and L&D" },
+  { company: "Coca-Cola", line: "Corporate recruitment and L&D" },
+  { company: "Tata", line: "Corporate recruitment and L&D" },
+];
+
+export const VALUES = [
+  { title: "Family", text: "Everything I coach is built to give you more time and security for the people who matter." },
+  { title: "Financial Freedom", text: "Your career should fund the life you want, not consume it." },
+  { title: "Service", text: "I coach because I sat on the other side for 20 years and know how the decision gets made." },
+];
+
+export const DISCLAIMER =
+  "Results shown are individual outcomes from BlueChip Circle members. They are not typical and are not a guarantee. Outcomes depend on your effort, profile, experience and market conditions. Deepa Rajan and BlueChip Circle provide career coaching, tools and community. They are not a placement or recruitment service. This site is not part of Facebook or Meta Platforms, Inc. and is not endorsed by Facebook or Meta in any way. © Deepa Rajan.";
+
+// Fire a Meta Pixel custom event on CTA clicks.
+export function trackCTA(label: string) {
+  if (typeof window !== "undefined" && PIXEL_ID && (window as unknown as { fbq?: (...a: unknown[]) => void }).fbq) {
+    (window as unknown as { fbq: (...a: unknown[]) => void }).fbq("trackCustom", "CTAClick", { label });
+  }
+}

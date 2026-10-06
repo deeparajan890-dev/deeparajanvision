@@ -14,16 +14,16 @@ export const Route = createFileRoute("/programs")({
   component: Programs,
   head: () => ({
     meta: [
-      { title: "BlueChip Programs & Events | Deepa Rajan — Ascenders & Apex Champions" },
+      { title: "BlueChip Transformation Journey | Deepa Rajan — Programs & Events" },
       {
         name: "description",
         content:
-          "Explore BlueChip Ascenders, Apex Champions, the official six-step career framework and upcoming events with Deepa Rajan.",
+          "Upskill yourself and become the top 10% in your industry. Explore BlueChip Ascenders, Apex Champions, the six-step career framework and upcoming events with Deepa Rajan.",
       },
-      { property: "og:title", content: "BlueChip Programs & Events | Deepa Rajan" },
+      { property: "og:title", content: "BlueChip Transformation Journey | Deepa Rajan" },
       {
         property: "og:description",
-        content: "Start with clarity. Build your foundation. Move faster with a system and a tribe.",
+        content: "Upskill yourself and become the top 10% in your industry — one proven step at a time.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/programs" },
@@ -41,11 +41,18 @@ function Programs() {
         <div className="mx-auto max-w-[900px] px-4 py-20 text-center sm:px-6">
           <p className="gold-kicker justify-center"><span className="gold-kicker-line" />Programs<span className="gold-kicker-line" /></p>
           <h1 className="mt-7 font-serif text-4xl font-bold leading-tight sm:text-6xl">
-            BlueChip <span className="text-gold">Programs</span>
+            Your <span className="text-gold">Transformation</span> Journey
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-pearl/65">
-            Your transformation journey: build your foundation with BlueChip Ascenders, then accelerate your next career chapter with BlueChip Apex Champions.
+            Upskill yourself and become the top 10% in your industry. The BlueChip journey moves you from where you are to career breakthrough — one proven step at a time.
           </p>
+          <div className="mx-auto mt-10 flex max-w-2xl flex-wrap items-center justify-center gap-2 text-sm text-pearl/70 sm:gap-4">
+            <span className="rounded-full border border-gold/30 bg-ink/30 px-4 py-2">1. See where you stand</span>
+            <span aria-hidden="true" className="text-gold/60">→</span>
+            <span className="rounded-full border border-gold/30 bg-ink/30 px-4 py-2">2. Build your edge</span>
+            <span aria-hidden="true" className="text-gold/60">→</span>
+            <span className="rounded-full border border-gold/30 bg-ink/30 px-4 py-2">3. Accelerate with AI</span>
+          </div>
         </div>
       </section>
 

@@ -3,6 +3,7 @@ import { ArrowRight, Menu, MessageCircle, X } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { DISCLAIMER, LINKS, PIXEL_ID, SITE, trackCTA } from "@/content";
+import logoAsset from "@/assets/bluechip-logo.jpg.asset.json";
 
 const NAV = [
   { to: "/", label: "Home" },
@@ -47,7 +48,7 @@ function Header() {
     <header className="sticky top-0 z-50 border-b border-cream/10 bg-navy-deep/95 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-[1120px] items-center justify-between px-4 sm:px-6">
         <Link to="/" className="group flex items-center gap-3" aria-label="Deepa Rajan home">
-          <span className="logo-slot flex h-9 w-9 items-center justify-center rounded-full font-serif text-sm font-bold text-gold">DR</span>
+          <img src={logoAsset.url} alt="BlueChipCareer" className="h-12 w-12 rounded-sm object-contain" />
           <span className="font-serif text-xl font-bold text-cream">Deepa <span className="font-medium text-cream/45">Rajan</span></span>
         </Link>
         <nav className="hidden items-center gap-8 md:flex">
@@ -108,6 +109,7 @@ function Footer() {
       <div className="mx-auto max-w-[1120px] px-4 sm:px-6">
         <div className="grid gap-10 md:grid-cols-3">
           <div>
+            <img src={logoAsset.url} alt="BlueChipCareer" className="mb-5 h-24 w-24 rounded-sm object-contain" loading="lazy" />
             <span className="font-serif text-xl font-bold text-cream">{SITE.name}</span>
             <span className="mt-0.5 block h-0.5 w-10 bg-gold" />
             <p className="mt-4 max-w-xs text-sm leading-relaxed">{SITE.bio}</p>

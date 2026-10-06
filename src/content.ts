@@ -72,46 +72,37 @@ export const FRAMEWORKS = [
 export const METHODOLOGY_STEPS = [
   {
     number: "01",
-    title: "Reveal",
-    text: "Surface the experience, strengths and ambition that already make you valuable.",
+    title: "Self Rediscovery",
+    text: "Reconnect with your strengths, values and experience to define what makes you valuable.",
   },
   {
     number: "02",
-    title: "Reframe",
-    text: "Translate your career story into the language decision-makers understand quickly.",
+    title: "Goal Setting Mastery",
+    text: "Turn your ambitions into clear career goals and a focused action plan.",
   },
   {
     number: "03",
-    title: "Position",
-    text: "Build a distinct market position around the problems you are trusted to solve.",
+    title: "Market Research & Job Search Strategies",
+    text: "Understand your target market and build a deliberate, research-led job search.",
   },
   {
     number: "04",
-    title: "Signal",
-    text: "Strengthen your profile, proof and visibility so the right people notice you.",
+    title: "Personal Branding Mastery",
+    text: "Shape a compelling career story that communicates your value with confidence.",
   },
   {
     number: "05",
-    title: "Activate",
-    text: "Create focused conversations, applications and opportunities with an AI-enabled system.",
+    title: "LinkedIn Authority Engine",
+    text: "Build a credible LinkedIn presence and meaningful connections with the right people.",
   },
   {
     number: "06",
-    title: "Ascend",
-    text: "Convert momentum into a stronger role, greater influence and long-term career power.",
+    title: "Interview and Negotiation Mastery",
+    text: "Communicate your impact in interviews and negotiate your next opportunity with clarity.",
   },
 ];
 
 export const PROGRAMS = [
-  {
-    name: "BlueChip Career Launchpad",
-    tagline: "A live session to see where you stand and what to do next.",
-    who: "Professionals who want clarity on where they stand.",
-    gets: "A live session on positioning, visibility and next steps.",
-    outcome: "A clear picture of your market value and your next move.",
-    cta: "Reserve My Seat →",
-    urlKey: "LAUNCHPAD_URL" as const,
-  },
   {
     name: "BlueChip Ascenders",
     tagline:
@@ -123,14 +114,27 @@ export const PROGRAMS = [
     urlKey: "ASCENDERS_URL" as const,
   },
   {
-    name: "BlueChip Diamond Elite (Apex)",
+    name: "BlueChip Apex Champions",
     tagline:
       "The implementation fast track. A system and a tribe to build your next career and income chapter faster with AI.",
     who: "Experienced professionals ready to implement faster.",
     gets: "A connected system with engines, CareerOS, a Control Center, community and accountability.",
     outcome: "Your next career and income chapter, built faster with AI.",
-    cta: "Explore Diamond Elite",
+    cta: "Explore Apex Champions",
     urlKey: "DIAMOND_URL" as const,
+  },
+];
+
+export const EVENTS = [
+  {
+    name: "BlueChip Career Launchpad",
+    text: "A live session to explore your market value, positioning and next career move.",
+    date: LINKS.NEXT_LAUNCHPAD_DATE,
+    frequency: "",
+    duration: "",
+    mode: "Live session",
+    audience: "Mid-to-senior professionals",
+    url: LINKS.LAUNCHPAD_URL,
   },
 ];
 
@@ -171,7 +175,7 @@ export const HOME_FAQ = [
 export const PROGRAMS_FAQ = [
   {
     q: "Which program is right for me?",
-    a: "Start with the BlueChip Career Launchpad. It shows you where you stand and which level fits you next.",
+    a: "Choose BlueChip Ascenders to build your foundation, or BlueChip Apex Champions for supported implementation. You can also begin with a Career Launchpad event.",
   },
   {
     q: "What if I am unsure?",

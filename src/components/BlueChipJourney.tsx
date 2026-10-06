@@ -5,33 +5,43 @@ import { EVENTS, LINKS, METHODOLOGY_STEPS, PROGRAMS, trackCTA } from "@/content"
 
 export function ProgramShowcase() {
   return (
-    <section className="bg-cream">
+    <section className="jewel-stage text-cream">
       <div className="mx-auto max-w-[1120px] px-4 py-20 sm:px-6">
         <div className="text-center">
-          <p className="gold-kicker">The BlueChip journey</p>
-          <h2 className="mt-5 font-serif text-4xl font-bold text-navy sm:text-5xl">Two paths. <span className="text-berry">One stronger you.</span></h2>
+          <p className="gold-kicker"><span className="gold-kicker-line" />Choose your path<span className="gold-kicker-line" /></p>
+          <h2 className="mt-6 font-serif text-4xl font-bold sm:text-5xl">Program <span className="text-gold">Tiers</span></h2>
         </div>
         <div className="mt-12 grid gap-7 md:grid-cols-2">
           {PROGRAMS.map((program, i) => {
             const Icon = i === 0 ? TrendingUp : Crown;
             return (
-              <article key={program.name} className={`flex flex-col rounded-md border p-7 sm:p-10 ${i === 0 ? "premium-panel text-navy" : "dark-panel bg-navy-deep text-cream"}`}>
-                <div className="flex items-center justify-between border-b border-gold/25 pb-6">
-                  <p className="text-xs font-semibold uppercase text-gold">{i === 0 ? "01 / Build your foundation" : "02 / Accelerate your growth"}</p>
-                  <Icon className="shrink-0 text-gold" size={28} />
+              <article key={program.name} className="dark-panel flex flex-col rounded-md p-7 sm:p-10">
+                <div className="flex items-center gap-5">
+                  <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg bg-gold text-navy-deep">
+                    <Icon size={28} />
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-widest text-gold">{i === 0 ? "Foundation" : "Accelerated"}</p>
+                    <h3 className="mt-1 font-serif text-3xl font-bold">{program.name}</h3>
+                  </div>
                 </div>
-                <h3 className="mt-7 font-serif text-3xl font-bold">{program.name}</h3>
-                <p className={`mt-4 leading-relaxed ${i === 0 ? "text-navy/75" : "text-pearl/70"}`}>{program.tagline}</p>
-                <dl className="my-8 grid gap-6">
-                  {[["Who it is for", program.who], ["What you get", program.gets], ["Your next chapter", program.outcome]].map(([label, text]) => (
-                    <div key={label} className="flex gap-3">
-                      <Check className="mt-1 shrink-0 text-gold" size={17} />
-                      <div><dt className={`text-xs font-semibold uppercase ${i === 0 ? "text-berry" : "text-gold"}`}>{label}</dt><dd className={`mt-2 text-sm leading-relaxed ${i === 0 ? "text-navy/75" : "text-pearl/70"}`}>{text}</dd></div>
-                    </div>
+                <p className="mt-6 leading-relaxed text-pearl/70">{program.tagline}</p>
+                <div className="mt-6 rounded-md bg-cream/5 p-5">
+                  <p className="text-xs font-semibold uppercase tracking-widest text-gold">Who it is for</p>
+                  <p className="mt-2 text-sm leading-relaxed text-pearl/70">{program.who}</p>
+                </div>
+                <p className="mt-7 text-xs font-semibold uppercase tracking-widest text-cream">What you will get</p>
+                <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                  {program.getsList.map(item => (
+                    <li key={item} className="flex gap-3 text-sm leading-relaxed text-pearl/70">
+                      <Check className="mt-0.5 shrink-0 text-gold" size={16} />
+                      {item}
+                    </li>
                   ))}
-                </dl>
-                <Button asChild className="btn-gold btn-gold-hover mt-auto h-auto min-h-12 whitespace-normal px-5 py-3">
-                  {LINKS[program.urlKey] ? <a href={LINKS[program.urlKey]} onClick={() => trackCTA(program.name)}>{program.cta}<ArrowRight /></a> : <Link to="/contact">Enquire about Ascenders<ArrowRight /></Link>}
+                </ul>
+                <p className="mt-6 text-sm italic text-gold-soft">{program.outcome}</p>
+                <Button asChild className="btn-gold btn-gold-hover mt-7 h-auto min-h-12 whitespace-normal px-5 py-3">
+                  {LINKS[program.urlKey] ? <a href={LINKS[program.urlKey]} onClick={() => trackCTA(program.name)}>{program.cta}<ArrowRight /></a> : <Link to="/contact">{program.cta}<ArrowRight /></Link>}
                 </Button>
               </article>
             );

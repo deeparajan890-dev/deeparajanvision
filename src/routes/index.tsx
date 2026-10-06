@@ -94,9 +94,6 @@ function Home() {
               </Link>
               <DiagnosisButton />
             </div>
-            {LINKS.NEXT_LAUNCHPAD_DATE && (
-              <p className="mt-5 text-sm text-gold">Next live Launchpad: {LINKS.NEXT_LAUNCHPAD_DATE}</p>
-            )}
             <div className="mt-10 grid max-w-xl grid-cols-3 border-t border-cream/10 pt-6">
               {[
                 ["20+", "Years in recruitment"],

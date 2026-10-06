@@ -16,7 +16,7 @@ const NAV = [
 export function ReserveButton({ className = "", ghost = false }: { className?: string; ghost?: boolean }) {
   return (
     <a
-      href={LINKS.LAUNCHPAD_URL || "/programs"}
+      href="/programs"
       onClick={() => trackCTA("Reserve My Seat")}
       className={
         ghost

@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Menu, MessageCircle, X } from "lucide-react";
+import { ArrowRight, Menu, MessageCircle, X } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { DISCLAIMER, LINKS, PIXEL_ID, SITE, trackCTA } from "@/content";
 
@@ -22,7 +22,7 @@ export function ReserveButton({ className = "", ghost = false }: { className?: s
           : `btn-gold btn-gold-hover inline-flex min-h-12 items-center justify-center rounded-md px-6 py-3 font-semibold transition-all hover:-translate-y-0.5 ${className}`
       }
     >
-      Reserve My Seat →
+      Reserve My Seat <ArrowRight className="ml-2" size={16} />
     </a>
   );
 }
@@ -43,18 +43,17 @@ export function DiagnosisButton({ className = "" }: { className?: string }) {
 function Header() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-50 border-b border-gold/25 bg-navy-deep/90 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-cream/10 bg-navy-deep/95 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-[1120px] items-center justify-between px-4 sm:px-6">
         <Link to="/" className="group">
-          <span className="font-serif text-xl font-bold text-cream">{SITE.name}</span>
-          <span className="mt-0.5 block h-0.5 w-10 bg-gold transition-all group-hover:w-full" />
+          <span className="font-serif text-xl font-bold text-cream">Deepa <span className="font-medium text-cream/45">Rajan</span></span>
         </Link>
-        <nav className="hidden items-center gap-7 md:flex">
+        <nav className="hidden items-center gap-8 md:flex">
           {NAV.map((n) => (
             <Link
               key={n.to}
               to={n.to}
-              className="text-sm font-medium text-cream/80 transition-colors hover:text-gold"
+              className="text-sm font-medium text-cream/55 transition-colors hover:text-cream"
               activeProps={{ className: "text-gold" }}
             >
               {n.label}

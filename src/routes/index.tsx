@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, Play } from "lucide-react";
 import { DiagnosisButton, Layout, ReserveButton } from "@/components/Layout";
 import {
   Accordion,
@@ -67,37 +68,64 @@ function Home() {
   return (
     <Layout>
       {/* 1. Hero */}
-      <section className="navy-luxe text-cream">
-        <div className="mx-auto grid max-w-[1120px] items-center gap-12 px-4 py-16 sm:px-6 md:grid-cols-2 md:py-24">
-          <div className="fade-in">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold">{HERO.eyebrow}</p>
-            <h1 className="mt-4 font-serif text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
-              {HERO.headline}
+      <section className="hero-stage overflow-hidden text-cream">
+        <div className="mx-auto grid min-h-[calc(100vh-4rem)] max-w-[1120px] items-center gap-14 px-4 py-16 sm:px-6 md:grid-cols-[1.12fr_0.88fr] md:py-20 lg:gap-24">
+          <div className="fade-in max-w-[650px]">
+            <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-gold">
+              <span className="h-px w-8 bg-gold" />
+              {HERO.eyebrow}
+            </p>
+            <h1 className="mt-7 font-serif text-5xl font-bold leading-[1.04] sm:text-6xl lg:text-7xl">
+              Become the professional <span className="text-gold">AI cannot replace.</span>
             </h1>
-            <p className="mt-6 text-lg leading-relaxed text-cream/80">{HERO.subhead}</p>
-            <div className="mt-8 flex flex-col gap-4 sm:flex-row">
+            <p className="mt-7 max-w-xl text-base leading-relaxed text-cream/65 sm:text-lg">{HERO.subhead}</p>
+            <div className="mt-8 flex flex-col items-start gap-5 sm:flex-row sm:items-center">
               <ReserveButton />
+              <Link
+                to="/stories"
+                className="group inline-flex min-h-12 items-center gap-3 font-semibold text-gold transition-colors hover:text-gold-soft"
+              >
+                <span className="flex h-7 w-7 items-center justify-center rounded-full border border-gold/60 transition-colors group-hover:bg-gold/10">
+                  <Play size={12} fill="currentColor" />
+                </span>
+                See success stories
+              </Link>
               <DiagnosisButton />
             </div>
             {LINKS.NEXT_LAUNCHPAD_DATE && (
               <p className="mt-5 text-sm text-gold">Next live Launchpad: {LINKS.NEXT_LAUNCHPAD_DATE}</p>
             )}
+            <div className="mt-10 grid max-w-xl grid-cols-3 border-t border-cream/10 pt-6">
+              {[
+                ["20+", "Years in recruitment"],
+                ["3,000+", "Professionals trained"],
+                ["1,000+", "Community members"],
+              ].map(([number, label]) => (
+                <div key={label} className="border-r border-cream/10 pr-3 last:border-r-0 sm:pr-6">
+                  <p className="font-serif text-xl font-bold text-cream sm:text-2xl">{number}</p>
+                  <p className="mt-1 text-[11px] leading-snug text-cream/45 sm:text-xs">{label}</p>
+                </div>
+              ))}
+            </div>
           </div>
-          <div className="fade-in">
-            <div className="img-slot aspect-[4/5] rounded-lg text-lg">Portrait of Deepa Rajan</div>
-            <div className="mx-auto -mt-6 w-fit rounded-md border border-gold bg-navy-deep px-5 py-2 text-center text-sm text-gold shadow-xl">
-              {SITE.name} · {SITE.badge}
+          <div className="fade-in relative mx-auto w-full max-w-[430px] md:mx-0 md:justify-self-end">
+            <div className="absolute -left-5 top-10 h-[88%] w-px bg-gold/50" />
+            <div className="absolute -left-5 top-10 h-px w-20 bg-gold/50" />
+            <div className="portrait-frame img-slot aspect-[4/5] text-lg">Portrait of Deepa Rajan</div>
+            <div className="absolute -bottom-5 right-0 max-w-[90%] border border-gold/50 bg-navy-deep px-5 py-3 text-right shadow-2xl">
+              <p className="font-serif text-base font-semibold text-cream">{SITE.name}</p>
+              <p className="mt-0.5 text-[10px] uppercase tracking-[0.18em] text-gold">{SITE.title}</p>
             </div>
           </div>
         </div>
         {/* Formula band */}
-        <div className="border-t border-gold/20 bg-navy-deep">
-          <div className="mx-auto flex max-w-[1120px] flex-col items-center justify-center gap-2 px-4 py-8 text-center font-serif text-xl sm:flex-row sm:gap-4 sm:text-2xl">
+        <div className="border-t border-gold/15 bg-navy-deep/80">
+          <div className="mx-auto flex max-w-[1120px] flex-col items-center justify-center gap-2 px-4 py-7 text-center font-serif text-lg sm:flex-row sm:gap-4 sm:text-xl">
             <span className="text-cream/90">Human Intelligence</span>
             <span className="text-gold">+</span>
             <span className="text-cream/90">Artificial Intelligence</span>
             <span className="text-gold">=</span>
-            <span className="text-3xl font-bold tracking-wide text-gold drop-shadow-[0_0_18px_rgba(201,162,77,0.45)] sm:text-4xl">
+            <span className="text-2xl font-bold tracking-wide text-gold sm:text-3xl">
               IRREPLACEABLE
             </span>
           </div>
@@ -236,7 +264,7 @@ function Home() {
           <p className="mt-8 text-center text-xs text-navy/50">Individual results. Not typical. See disclaimer below.</p>
           <p className="mt-6 text-center">
             <Link to="/stories" className="font-medium text-berry underline-offset-4 hover:underline">
-              Read their stories
+              <span className="inline-flex items-center gap-2">Read their stories <ArrowRight size={16} /></span>
             </Link>
           </p>
         </div>

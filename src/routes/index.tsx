@@ -1,24 +1,310 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { DiagnosisButton, Layout, ReserveButton } from "@/components/Layout";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { FRAMEWORKS, HERO, HOME_FAQ, LINKS, METHOD, PROGRAMS, RESULTS, SITE, STATS } from "@/content";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  component: Home,
+  head: () => ({
+    meta: [
+      { title: "Deepa Rajan | AI Career Strategist & Coach in India" },
+      {
+        name: "description",
+        content:
+          "Become the professional AI cannot replace. Career coaching for mid-to-senior professionals from India's Recruiter-Turned-AI Career Strategist.",
+      },
+      { property: "og:title", content: "Deepa Rajan | AI Career Strategist & Coach in India" },
+      {
+        property: "og:description",
+        content:
+          "Become the professional AI cannot replace. Career coaching for mid-to-senior professionals from India's Recruiter-Turned-AI Career Strategist.",
+      },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "/" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [{ rel: "canonical", href: "/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: SITE.name,
+          jobTitle: SITE.title,
+          worksFor: { "@type": "Organization", name: "BlueChip Circle" },
+          url: `https://${SITE.domain}`,
+          address: { "@type": "PostalAddress", addressLocality: SITE.city, addressCountry: "IN" },
+        }),
+      },
+    ],
+  }),
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function SectionHeading({ eyebrow, title, dark = false }: { eyebrow?: string; title: string; dark?: boolean }) {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="mx-auto max-w-3xl text-center">
+      {eyebrow && (
+        <p className={`text-xs font-semibold uppercase tracking-[0.25em] ${dark ? "text-gold" : "text-berry"}`}>
+          {eyebrow}
+        </p>
+      )}
+      <h2
+        className={`mt-3 font-serif text-3xl font-bold leading-tight sm:text-4xl ${dark ? "text-cream" : "text-navy"}`}
+      >
+        {title}
+      </h2>
     </div>
+  );
+}
+
+function Home() {
+  return (
+    <Layout>
+      {/* 1. Hero */}
+      <section className="bg-navy text-cream">
+        <div className="mx-auto grid max-w-[1120px] items-center gap-12 px-4 py-16 sm:px-6 md:grid-cols-2 md:py-24">
+          <div className="fade-in">
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold">{HERO.eyebrow}</p>
+            <h1 className="mt-4 font-serif text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
+              {HERO.headline}
+            </h1>
+            <p className="mt-6 text-lg leading-relaxed text-cream/80">{HERO.subhead}</p>
+            <div className="mt-8 flex flex-col gap-4 sm:flex-row">
+              <ReserveButton />
+              <DiagnosisButton />
+            </div>
+            {LINKS.NEXT_LAUNCHPAD_DATE && (
+              <p className="mt-5 text-sm text-gold">Next live Launchpad: {LINKS.NEXT_LAUNCHPAD_DATE}</p>
+            )}
+          </div>
+          <div className="fade-in">
+            <div className="img-slot aspect-[4/5] rounded-lg text-lg">Portrait of Deepa Rajan</div>
+            <div className="mx-auto -mt-6 w-fit rounded-md border border-gold bg-navy-deep px-5 py-2 text-center text-sm text-gold shadow-xl">
+              {SITE.name} · {SITE.badge}
+            </div>
+          </div>
+        </div>
+        {/* Formula band */}
+        <div className="border-t border-gold/20 bg-navy-deep">
+          <div className="mx-auto flex max-w-[1120px] flex-col items-center justify-center gap-2 px-4 py-8 text-center font-serif text-xl sm:flex-row sm:gap-4 sm:text-2xl">
+            <span className="text-cream/90">Human Intelligence</span>
+            <span className="text-gold">+</span>
+            <span className="text-cream/90">Artificial Intelligence</span>
+            <span className="text-gold">=</span>
+            <span className="text-3xl font-bold tracking-wide text-gold drop-shadow-[0_0_18px_rgba(201,162,77,0.45)] sm:text-4xl">
+              IRREPLACEABLE
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Trust strip */}
+      <section className="bg-cream">
+        <div className="mx-auto grid max-w-[1120px] gap-6 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
+          {STATS.map((s) => (
+            <div key={s} className="flex items-start gap-3">
+              <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-gold" />
+              <p className="font-medium text-navy">{s}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 3. The shift */}
+      <section className="bg-white">
+        <div className="mx-auto max-w-[800px] px-4 py-20 sm:px-6">
+          <SectionHeading title="The market changed. The rules of being valuable changed with it." />
+          <p className="mt-8 text-center text-lg leading-relaxed text-navy/80">
+            AI now handles the tasks. Recruiters and leaders now look for the person who directs it. When your
+            value sits only in tasks, it is easier to replace. When your value sits in judgment, influence and
+            visible leadership, it is much harder. I know how that decision gets made. I sat on the hiring side
+            for 20 years.
+          </p>
+        </div>
+      </section>
+
+      {/* 4. The BlueChip Method */}
+      <section className="bg-cream">
+        <div className="mx-auto max-w-[1120px] px-4 py-20 sm:px-6">
+          <SectionHeading eyebrow="The BlueChip Method" title="Persona. Positioning. Power." />
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {METHOD.map((m) => (
+              <div
+                key={m.title}
+                className="rounded-lg border border-gold/30 bg-white p-8 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg"
+              >
+                <h3 className="font-serif text-2xl font-bold text-navy">{m.title}</h3>
+                <span className="mt-2 block h-0.5 w-10 bg-gold" />
+                <p className="mt-4 leading-relaxed text-navy/75">{m.text}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-10 flex flex-wrap justify-center gap-3">
+            {FRAMEWORKS.map((f) => (
+              <span
+                key={f}
+                className="rounded-full border border-berry/30 bg-white px-4 py-2 text-sm font-medium text-berry"
+              >
+                {f}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Human + AI */}
+      <section className="bg-navy text-cream">
+        <div className="mx-auto max-w-[1120px] px-4 py-20 sm:px-6">
+          <SectionHeading dark title="AI gives you speed. You give it meaning." />
+          <p className="mt-8 text-center font-serif text-2xl text-gold sm:text-3xl">
+            Human Intelligence + Artificial Intelligence = IRREPLACEABLE
+          </p>
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
+            <div className="rounded-lg bg-navy-card p-8">
+              <h3 className="font-serif text-xl font-bold text-gold">Human Intelligence</h3>
+              <p className="mt-4 leading-relaxed text-cream/85">
+                Judgment. Empathy. Storytelling. Leadership presence. Trust. What AI cannot copy.
+              </p>
+            </div>
+            <div className="rounded-lg bg-navy-card p-8">
+              <h3 className="font-serif text-xl font-bold text-gold">Artificial Intelligence</h3>
+              <p className="mt-4 leading-relaxed text-cream/85">
+                Research. Drafting. Practice. Analysis. Scale. What gives you your time back.
+              </p>
+            </div>
+          </div>
+          <p className="mt-10 text-center text-lg text-cream/80">
+            Human Intelligence earns trust. AI earns time. Together they earn the next level.
+          </p>
+        </div>
+      </section>
+
+      {/* 6. Program ladder */}
+      <section className="bg-white">
+        <div className="mx-auto max-w-[1120px] px-4 py-20 sm:px-6">
+          <SectionHeading title="Start where you are. Move faster when you are ready." />
+          <div className="relative mt-12 grid gap-6 md:grid-cols-3">
+            <div className="absolute left-0 right-0 top-1/2 hidden h-0.5 bg-gold/40 md:block" />
+            {PROGRAMS.map((p) => (
+              <div
+                key={p.name}
+                className="relative rounded-lg border border-gold/30 bg-cream p-8 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg"
+              >
+                <h3 className="font-serif text-xl font-bold text-navy">{p.name}</h3>
+                <p className="mt-3 leading-relaxed text-navy/75">{p.tagline}</p>
+                <a
+                  href={LINKS[p.urlKey] || (p.urlKey === "LAUNCHPAD_URL" ? "/programs" : undefined)}
+                  className={`mt-6 inline-flex min-h-12 items-center justify-center rounded-md px-5 py-2.5 text-sm font-semibold transition-all hover:-translate-y-0.5 ${
+                    p.urlKey === "LAUNCHPAD_URL"
+                      ? "bg-gold text-navy hover:bg-gold-soft"
+                      : "border border-navy/30 text-navy hover:border-gold hover:text-berry"
+                  } ${p.urlKey !== "LAUNCHPAD_URL" && !LINKS[p.urlKey] ? "hidden" : ""}`}
+                >
+                  {p.cta}
+                </a>
+              </div>
+            ))}
+          </div>
+          <p className="mt-10 text-center">
+            <Link to="/programs" className="font-medium text-berry underline-offset-4 hover:underline">
+              See all programs
+            </Link>
+          </p>
+        </div>
+      </section>
+
+      {/* 7. Verified results */}
+      <section className="bg-cream">
+        <div className="mx-auto max-w-[1120px] px-4 py-20 sm:px-6">
+          <SectionHeading title="Real people. Meaningful momentum." />
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {RESULTS.map((r) => (
+              <div key={r.name} className="rounded-lg border border-gold/30 bg-white p-6 text-center shadow-sm">
+                <div className="img-slot mx-auto aspect-square w-24 rounded-full text-xs">Photo</div>
+                <p className="mt-5 font-serif text-2xl font-bold text-berry">{r.result}</p>
+                <p className="mt-1 text-sm text-navy/70">{r.context}</p>
+                <p className="mt-3 text-sm font-semibold text-navy">{r.name}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-8 text-center text-xs text-navy/50">Individual results. Not typical. See disclaimer below.</p>
+          <p className="mt-6 text-center">
+            <Link to="/stories" className="font-medium text-berry underline-offset-4 hover:underline">
+              Read their stories
+            </Link>
+          </p>
+        </div>
+      </section>
+
+      {/* 8. Career Clarity Diagnosis */}
+      {LINKS.DIAGNOSIS_URL && (
+        <section className="bg-navy text-cream">
+          <div className="mx-auto max-w-[800px] px-4 py-20 text-center sm:px-6">
+            <SectionHeading dark title="Not sure where you stand? Find out in a few minutes." />
+            <p className="mt-6 text-lg leading-relaxed text-cream/80">
+              Take the Career Clarity Diagnosis. Get a clear scorecard of where your career stands today and what
+              to fix first.
+            </p>
+            <DiagnosisButton className="mt-8" />
+          </div>
+        </section>
+      )}
+
+      {/* 9. Meet Deepa */}
+      <section className="bg-white">
+        <div className="mx-auto grid max-w-[1120px] items-center gap-12 px-4 py-20 sm:px-6 md:grid-cols-2">
+          <div className="img-slot aspect-[4/5] rounded-lg text-lg">Portrait of Deepa Rajan</div>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-berry">Meet Deepa</p>
+            <h2 className="mt-3 font-serif text-3xl font-bold text-navy sm:text-4xl">
+              Twenty years on the hiring side. Now on yours.
+            </h2>
+            <p className="mt-6 leading-relaxed text-navy/80">
+              I spent 20+ years inside corporate recruitment and L&D at Kelly OCG, Coca-Cola and Tata. I sat on
+              the hiring side. I know what gets a profile shortlisted and what gets it ignored. Today I help
+              mid-to-senior professionals combine that insight with AI to become the person the market cannot
+              overlook. My values are Family, Financial Freedom and Service.
+            </p>
+            <Link
+              to="/about"
+              className="mt-8 inline-flex min-h-12 items-center justify-center rounded-md border border-navy/30 px-6 py-3 font-medium text-navy transition-all hover:-translate-y-0.5 hover:border-gold hover:text-berry"
+            >
+              Read my story
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 10. FAQ */}
+      <section className="bg-cream">
+        <div className="mx-auto max-w-[800px] px-4 py-20 sm:px-6">
+          <SectionHeading title="Questions, answered." />
+          <Accordion type="single" collapsible className="mt-10">
+            {HOME_FAQ.map((f, i) => (
+              <AccordionItem key={f.q} value={`faq-${i}`} className="border-gold/30">
+                <AccordionTrigger className="min-h-12 text-left font-medium text-navy">{f.q}</AccordionTrigger>
+                <AccordionContent className="leading-relaxed text-navy/75">{f.a}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
+      </section>
+
+      {/* 11. Final CTA */}
+      <section className="bg-gradient-to-br from-navy via-navy-deep to-navy-card text-cream">
+        <div className="mx-auto max-w-[800px] px-4 py-24 text-center sm:px-6">
+          <h2 className="font-serif text-3xl font-bold leading-tight sm:text-5xl">
+            Your experience is strong. Make it impossible to overlook.
+          </h2>
+          <ReserveButton className="mt-10" />
+        </div>
+      </section>
+    </Layout>
   );
 }

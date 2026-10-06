@@ -63,7 +63,7 @@ function Contact() {
 
   return (
     <Layout>
-      <section className="bg-navy text-cream">
+      <section className="navy-luxe text-cream">
         <div className="mx-auto max-w-[800px] px-4 py-20 text-center sm:px-6">
           <h1 className="font-serif text-4xl font-bold leading-tight sm:text-5xl">Let us talk.</h1>
           <p className="mt-6 text-lg text-cream/80">
@@ -83,7 +83,7 @@ function Contact() {
                   href={LINKS.WHATSAPP_URL}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex min-h-12 items-center gap-3 rounded-md bg-gold px-6 py-3 font-semibold text-navy shadow-lg transition-all hover:-translate-y-0.5 hover:bg-gold-soft"
+                  className="inline-flex min-h-12 items-center gap-3 btn-gold btn-gold-hover rounded-md px-6 py-3 font-semibold transition-all hover:-translate-y-0.5"
                 >
                   <MessageCircle size={20} /> Chat on WhatsApp
                 </a>
@@ -177,7 +177,7 @@ function Contact() {
                 <button
                   type="submit"
                   disabled={sending}
-                  className="min-h-12 rounded-md bg-gold px-6 py-3 font-semibold text-navy shadow-lg transition-all hover:-translate-y-0.5 hover:bg-gold-soft disabled:opacity-60"
+                  className="min-h-12 btn-gold btn-gold-hover rounded-md px-6 py-3 font-semibold transition-all hover:-translate-y-0.5 disabled:opacity-60"
                 >
                   {sending ? "Sending…" : "Send message"}
                 </button>

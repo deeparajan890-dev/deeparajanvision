@@ -67,7 +67,7 @@ function Home() {
   return (
     <Layout>
       {/* 1. Hero */}
-      <section className="bg-navy text-cream">
+      <section className="navy-luxe text-cream">
         <div className="mx-auto grid max-w-[1120px] items-center gap-12 px-4 py-16 sm:px-6 md:grid-cols-2 md:py-24">
           <div className="fade-in">
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold">{HERO.eyebrow}</p>
@@ -159,7 +159,7 @@ function Home() {
       </section>
 
       {/* 5. Human + AI */}
-      <section className="bg-navy text-cream">
+      <section className="navy-luxe text-cream">
         <div className="mx-auto max-w-[1120px] px-4 py-20 sm:px-6">
           <SectionHeading dark title="AI gives you speed. You give it meaning." />
           <p className="mt-8 text-center font-serif text-2xl text-gold sm:text-3xl">
@@ -202,7 +202,7 @@ function Home() {
                   href={LINKS[p.urlKey] || (p.urlKey === "LAUNCHPAD_URL" ? "/programs" : undefined)}
                   className={`mt-6 inline-flex min-h-12 items-center justify-center rounded-md px-5 py-2.5 text-sm font-semibold transition-all hover:-translate-y-0.5 ${
                     p.urlKey === "LAUNCHPAD_URL"
-                      ? "bg-gold text-navy hover:bg-gold-soft"
+                      ? "btn-gold btn-gold-hover"
                       : "border border-navy/30 text-navy hover:border-gold hover:text-berry"
                   } ${p.urlKey !== "LAUNCHPAD_URL" && !LINKS[p.urlKey] ? "hidden" : ""}`}
                 >
@@ -244,7 +244,7 @@ function Home() {
 
       {/* 8. Career Clarity Diagnosis */}
       {LINKS.DIAGNOSIS_URL && (
-        <section className="bg-navy text-cream">
+        <section className="navy-luxe text-cream">
           <div className="mx-auto max-w-[800px] px-4 py-20 text-center sm:px-6">
             <SectionHeading dark title="Not sure where you stand? Find out in a few minutes." />
             <p className="mt-6 text-lg leading-relaxed text-cream/80">

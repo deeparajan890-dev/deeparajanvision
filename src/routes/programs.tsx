@@ -44,7 +44,7 @@ function Programs() {
   return (
     <Layout>
       {/* Hero */}
-      <section className="bg-navy text-cream">
+      <section className="navy-luxe text-cream">
         <div className="mx-auto max-w-[800px] px-4 py-20 text-center sm:px-6">
           <h1 className="font-serif text-4xl font-bold leading-tight sm:text-5xl">
             Programs built for professionals who want to move.
@@ -90,7 +90,7 @@ function Programs() {
                         href={LINKS[p.urlKey] || "/contact"}
                         className={`mt-7 inline-flex min-h-12 items-center justify-center rounded-md px-6 py-3 font-semibold transition-all hover:-translate-y-0.5 ${
                           p.urlKey === "LAUNCHPAD_URL"
-                            ? "bg-gold text-navy shadow-lg hover:bg-gold-soft"
+                            ? "btn-gold btn-gold-hover"
                             : "border border-navy/30 text-navy hover:border-gold hover:text-berry"
                         }`}
                       >

@@ -19,7 +19,7 @@ export function ReserveButton({ className = "", ghost = false }: { className?: s
       className={
         ghost
           ? `inline-flex min-h-12 items-center justify-center rounded-md border border-gold px-6 py-3 font-medium text-gold transition-all hover:-translate-y-0.5 hover:bg-gold/10 ${className}`
-          : `inline-flex min-h-12 items-center justify-center rounded-md bg-gold px-6 py-3 font-semibold text-navy shadow-lg transition-all hover:-translate-y-0.5 hover:bg-gold-soft ${className}`
+          : `btn-gold btn-gold-hover inline-flex min-h-12 items-center justify-center rounded-md px-6 py-3 font-semibold transition-all hover:-translate-y-0.5 ${className}`
       }
     >
       Reserve My Seat →
@@ -43,7 +43,7 @@ export function DiagnosisButton({ className = "" }: { className?: string }) {
 function Header() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-50 border-b border-gold/20 bg-navy/95 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-gold/25 bg-navy-deep/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-[1120px] items-center justify-between px-4 sm:px-6">
         <Link to="/" className="group">
           <span className="font-serif text-xl font-bold text-cream">{SITE.name}</span>

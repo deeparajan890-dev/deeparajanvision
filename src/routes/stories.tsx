@@ -28,7 +28,7 @@ export const Route = createFileRoute("/stories")({
 function Stories() {
   return (
     <Layout>
-      <section className="bg-navy text-cream">
+      <section className="navy-luxe text-cream">
         <div className="mx-auto max-w-[800px] px-4 py-20 text-center sm:px-6">
           <h1 className="font-serif text-4xl font-bold leading-tight sm:text-5xl">
             Real people. Meaningful momentum.

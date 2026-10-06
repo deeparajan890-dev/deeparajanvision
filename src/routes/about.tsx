@@ -30,7 +30,7 @@ function About() {
   return (
     <Layout>
       {/* Hero */}
-      <section className="bg-navy text-cream">
+      <section className="navy-luxe text-cream">
         <div className="mx-auto grid max-w-[1120px] items-center gap-12 px-4 py-16 sm:px-6 md:grid-cols-2 md:py-24">
           <div className="fade-in">
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold">About Deepa</p>
@@ -73,7 +73,7 @@ function About() {
       </section>
 
       {/* By the numbers */}
-      <section className="bg-navy text-cream">
+      <section className="navy-luxe text-cream">
         <div className="mx-auto grid max-w-[1120px] gap-10 px-4 py-16 text-center sm:grid-cols-3 sm:px-6">
           {[
             ["20+", "years in recruitment and L&D"],

@@ -43,7 +43,7 @@ export function DiagnosisButton({ className = "" }: { className?: string }) {
 function Header() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-50 border-b border-gold/20 bg-navy/95 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-gold/25 bg-navy-deep/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-[1120px] items-center justify-between px-4 sm:px-6">
         <Link to="/" className="group">
           <span className="font-serif text-xl font-bold text-cream">{SITE.name}</span>

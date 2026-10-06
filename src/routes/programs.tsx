@@ -14,7 +14,7 @@ export const Route = createFileRoute("/programs")({
   component: Programs,
   head: () => ({
     meta: [
-      { title: "BlueChip Programs & Events | Deepa Rajan — Ascenders & Apex Champions" },
+      { title: "BlueChip Transformation Journey | Deepa Rajan — Programs & Events" },
       {
         name: "description",
         content:

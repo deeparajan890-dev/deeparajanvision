@@ -154,7 +154,7 @@ export function Layout({ children }: { children: ReactNode }) {
     if (w.fbq) return;
     const fbq = function (...args: unknown[]) {
       (fbq.queue as unknown[]).push(args);
-    } as { queue: unknown[]; loaded?: boolean; version?: string };
+    } as unknown as { queue: unknown[]; loaded?: boolean; version?: string };
     fbq.queue = [];
     fbq.loaded = true;
     fbq.version = "2.0";

@@ -5,17 +5,20 @@ import { EVENTS, LINKS, METHODOLOGY_STEPS, PROGRAMS, trackCTA } from "@/content"
 
 export function ProgramShowcase() {
   return (
-    <section className="jewel-stage text-cream">
+    <section className="jewel-stage border-t border-gold/10 text-cream">
       <div className="mx-auto max-w-[1120px] px-4 py-20 sm:px-6">
         <div className="text-center">
           <p className="gold-kicker"><span className="gold-kicker-line" />Choose your path<span className="gold-kicker-line" /></p>
           <h2 className="mt-6 font-serif text-4xl font-bold sm:text-5xl">Program <span className="text-gold">Tiers</span></h2>
+          <p className="mx-auto mt-5 max-w-2xl leading-relaxed text-pearl/65">
+            Two tiers, one journey — start with the community, then accelerate inside the inner circle.
+          </p>
         </div>
         <div className="mt-12 grid gap-7 md:grid-cols-2">
           {PROGRAMS.map((program, i) => {
             const Icon = i === 0 ? TrendingUp : Crown;
             return (
-              <article key={program.name} className="dark-panel flex flex-col rounded-md p-7 sm:p-10">
+              <article key={program.name} className={`dark-panel flex flex-col rounded-md p-7 transition-all duration-300 hover:-translate-y-1 hover:border-gold/50 sm:p-10 ${i === 1 ? "ring-1 ring-gold/40" : ""}`}>
                 <div className="flex items-center gap-5">
                   <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg bg-gold text-navy-deep">
                     <Icon size={28} />
@@ -24,6 +27,7 @@ export function ProgramShowcase() {
                     <p className="text-xs font-semibold uppercase tracking-widest text-gold">{i === 0 ? "Foundation" : "Accelerated"}</p>
                     <h3 className="mt-1 font-serif text-3xl font-bold">{program.name}</h3>
                   </div>
+                  {i === 1 && <span className="ml-auto rounded-full border border-gold/40 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-gold">Most premium</span>}
                 </div>
                 <p className="mt-6 leading-relaxed text-pearl/70">{program.tagline}</p>
                 <div className="mt-6 rounded-md bg-cream/5 p-5">
@@ -54,7 +58,7 @@ export function ProgramShowcase() {
 
 export function MethodologySection() {
   return (
-    <section className="jewel-stage text-cream">
+    <section className="jewel-stage border-t border-gold/10 text-cream">
       <div className="mx-auto max-w-[1120px] px-4 py-20 sm:px-6">
         <div className="text-center">
           <p className="gold-kicker"><span className="gold-kicker-line" />The methodology<span className="gold-kicker-line" /></p>

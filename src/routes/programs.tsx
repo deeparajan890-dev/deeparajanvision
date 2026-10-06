@@ -18,12 +18,12 @@ export const Route = createFileRoute("/programs")({
       {
         name: "description",
         content:
-          "Explore BlueChip Ascenders, Apex Champions, the official six-step career framework and upcoming events with Deepa Rajan.",
+          "Upskill yourself and become the top 10% in your industry. Explore BlueChip Ascenders, Apex Champions, the six-step career framework and upcoming events with Deepa Rajan.",
       },
-      { property: "og:title", content: "BlueChip Programs & Events | Deepa Rajan" },
+      { property: "og:title", content: "BlueChip Transformation Journey | Deepa Rajan" },
       {
         property: "og:description",
-        content: "Start with clarity. Build your foundation. Move faster with a system and a tribe.",
+        content: "Upskill yourself and become the top 10% in your industry — one proven step at a time.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/programs" },

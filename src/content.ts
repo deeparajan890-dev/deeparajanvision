@@ -171,10 +171,17 @@ export const EVENTS = [
 ];
 
 export const RESULTS = [
-  { name: "Harshvardhan Patel", result: "225% hike", context: "in 32 days", quote: "" },
-  { name: "Abhinay Shanmukh", result: "103% hike", context: "in 45 days. Oracle to JP Morgan.", quote: "" },
-  { name: "Jignesh Lukka", result: "56% hike", context: "and a Director promotion", quote: "" },
-  { name: "Manogna Prizzy", result: "3 interviews", context: "in 2 weeks", quote: "" },
+  { name: "Harshvardhan Patel", result: "225% hike", context: "in 32 days", quote: "", city: "" },
+  { name: "Abhinay Shanmukh", result: "103% hike", context: "in 45 days. Oracle to JP Morgan.", quote: "", city: "" },
+  { name: "Jignesh Lukka", result: "56% hike", context: "and a Director promotion", quote: "", city: "" },
+  { name: "Manogna Prizzy", result: "3 interviews", context: "in 2 weeks", quote: "", city: "" },
+];
+
+// Testimonial videos — fill in as they become available.
+// Any entry with an empty url hides automatically; the whole
+// section stays hidden while every url is empty.
+export const TESTIMONIAL_VIDEOS = [
+  { name: "", city: "", quote: "", url: "" },
 ];
 
 export const HOME_FAQ = [

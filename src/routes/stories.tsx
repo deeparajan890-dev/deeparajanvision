@@ -1,21 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { BadgeCheck, Play, Star } from "lucide-react";
 import { Layout, ReserveButton } from "@/components/Layout";
-import { RESULTS } from "@/content";
+import { RESULTS, TESTIMONIAL_VIDEOS } from "@/content";
 
 export const Route = createFileRoute("/stories")({
   component: Stories,
   head: () => ({
     meta: [
-      { title: "Success Stories | Deepa Rajan — BlueChip Circle Results" },
+      { title: "Success Stories | Deepa Rajan — What BlueChip Members Say" },
       {
         name: "description",
         content:
-          "Real people. Meaningful momentum. Verified results from BlueChip Circle members coached by Deepa Rajan.",
+          "Real people. Meaningful momentum. Verified results and testimonials from BlueChip members coached by Deepa Rajan.",
       },
       { property: "og:title", content: "Success Stories | Deepa Rajan" },
       {
         property: "og:description",
-        content: "Real people. Meaningful momentum. Verified results from BlueChip Circle members.",
+        content: "Real people. Meaningful momentum. Verified results from BlueChip members.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/stories" },
@@ -25,42 +26,103 @@ export const Route = createFileRoute("/stories")({
   }),
 });
 
+function Stars() {
+  return (
+    <div className="flex gap-1">
+      {Array.from({ length: 5 }).map((_, i) => (
+        <Star key={i} aria-hidden="true" size={18} className="fill-gold text-gold" />
+      ))}
+    </div>
+  );
+}
+
 function Stories() {
+  const videos = TESTIMONIAL_VIDEOS.filter((v) => v.url);
   return (
     <Layout>
-      <section className="navy-luxe text-cream">
+      {/* Hero */}
+      <section className="jewel-stage text-cream">
         <div className="mx-auto max-w-[800px] px-4 py-20 text-center sm:px-6">
-          <h1 className="font-serif text-4xl font-bold leading-tight sm:text-5xl">
-            Real people. Meaningful momentum.
+          <p className="gold-kicker justify-center"><span className="gold-kicker-line" />Success Stories<span className="gold-kicker-line" /></p>
+          <h1 className="mt-7 font-serif text-4xl font-bold leading-tight sm:text-6xl">
+            What They <span className="text-gold">Say</span>
           </h1>
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-pearl/70">
+            Real people. Meaningful momentum. Verified results from BlueChip members coached by Deepa Rajan.
+          </p>
         </div>
       </section>
 
-      <section className="bg-pearl">
+      {/* Testimonial cards */}
+      <section className="bg-ink text-cream">
         <div className="mx-auto max-w-[1120px] px-4 py-20 sm:px-6">
-          <div className="grid gap-6 sm:grid-cols-2">
+          <div className="grid gap-6 md:grid-cols-2">
             {RESULTS.map((r) => (
-              <div
+              <article
                 key={r.name}
-                className="premium-panel rounded-md p-8 transition-all hover:-translate-y-1"
+                className="dark-panel flex flex-col rounded-md p-7 transition-all duration-300 hover:-translate-y-1 hover:border-gold/50"
               >
-                <div className="flex items-center gap-5">
-                  <div className="img-slot h-20 w-20 shrink-0 rounded-full text-xs">Photo</div>
+                <Stars />
+                <p className="mt-5 font-serif text-3xl font-bold text-gold">{r.result}</p>
+                <p className="mt-1 text-sm italic leading-relaxed text-pearl/70">{r.context}</p>
+                {r.quote && <p className="mt-4 leading-relaxed text-pearl/75">“{r.quote}”</p>}
+                <div className="mt-6 flex items-center gap-3 border-t border-gold/15 pt-5">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-navy-card font-serif text-lg font-bold text-gold">
+                    {r.name.charAt(0)}
+                  </div>
                   <div>
-                    <p className="font-serif text-3xl font-bold text-berry">{r.result}</p>
-                    <p className="mt-1 text-navy/70">{r.context}</p>
+                    <p className="flex items-center gap-1.5 text-sm font-semibold text-cream">
+                      {r.name}
+                      <BadgeCheck aria-label="Verified" size={16} className="text-gold" />
+                    </p>
+                    {r.city && <p className="text-sm text-pearl/60">{r.city}</p>}
                   </div>
                 </div>
-                <p className="mt-5 font-semibold text-navy">{r.name}</p>
-                {r.quote && <p className="mt-3 leading-relaxed text-navy/75">“{r.quote}”</p>}
-              </div>
+              </article>
             ))}
           </div>
-          <p className="mt-10 text-center text-xs text-navy/50">
+          <p className="mt-10 text-center text-xs text-pearl/50">
             Individual results. Not typical. See disclaimer below.
           </p>
         </div>
       </section>
+
+      {/* Testimonial videos — renders only once videos are added */}
+      {videos.length > 0 && (
+        <section className="bg-plum text-cream">
+          <div className="mx-auto max-w-[1120px] px-4 py-20 sm:px-6">
+            <p className="gold-kicker"><span className="gold-kicker-line" />Hear it from them<span className="gold-kicker-line" /></p>
+            <h2 className="mt-7 text-center font-serif text-4xl font-bold sm:text-5xl">
+              Testimonial <span className="text-gold">Videos</span>
+            </h2>
+            <div className="mt-12 grid gap-6 md:grid-cols-2">
+              {videos.map((v) => (
+                <article key={v.name} className="dark-panel rounded-md p-5">
+                  <a
+                    href={v.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="img-slot group relative block aspect-video overflow-hidden rounded-md"
+                    aria-label={`Play testimonial from ${v.name}`}
+                  >
+                    <Play aria-hidden="true" size={44} className="opacity-80 transition-transform duration-300 group-hover:scale-110" />
+                  </a>
+                  <div className="mt-4 flex items-center gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-navy-card font-serif text-base font-bold text-gold">
+                      {v.name.charAt(0)}
+                    </div>
+                    <div>
+                      <p className="text-sm font-semibold text-cream">{v.name}</p>
+                      {v.city && <p className="text-xs text-pearl/60">{v.city}</p>}
+                    </div>
+                  </div>
+                  {v.quote && <p className="mt-3 text-sm leading-relaxed text-pearl/75">“{v.quote}”</p>}
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="jewel-stage text-cream">
         <div className="mx-auto max-w-[800px] px-4 py-20 text-center sm:px-6">

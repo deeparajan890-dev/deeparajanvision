@@ -150,6 +150,7 @@
   --color-navy-card: var(--navy-card);
   --color-gold: var(--gold);
   --color-gold-soft: var(--gold-soft);
+  --color-gold-bright: var(--gold-bright);
   --color-cream: var(--cream);
   --color-berry: var(--berry);
   --font-serif: "Playfair Display", Georgia, serif;
@@ -157,13 +158,47 @@
 }
 
 :root {
-  --navy: oklch(0.22 0.045 240); /* #0B1C2D */
-  --navy-deep: oklch(0.17 0.04 240);
-  --navy-card: oklch(0.33 0.07 245); /* #1B3A6B */
-  --gold: oklch(0.72 0.11 85); /* #C9A24D */
-  --gold-soft: oklch(0.82 0.09 88);
+  --navy: oklch(0.2 0.05 245); /* deep royal blue */
+  --navy-deep: oklch(0.15 0.045 248);
+  --navy-card: oklch(0.34 0.08 248); /* rich blue */
+  --gold: oklch(0.74 0.12 85); /* #C9A24D */
+  --gold-soft: oklch(0.84 0.1 88);
+  --gold-bright: oklch(0.88 0.12 92);
   --cream: oklch(0.97 0.015 90); /* #FDF6EC */
   --berry: oklch(0.4 0.1 340); /* #6B2D5E */
+}
+
+/* Premium gold button: metallic gradient, soft glow, crisp edge */
+@utility btn-gold {
+  background: linear-gradient(160deg, var(--gold-bright), var(--gold) 55%, oklch(0.62 0.11 82));
+  color: var(--navy-deep);
+  box-shadow:
+    0 10px 30px -8px color-mix(in oklab, var(--gold) 55%, transparent),
+    inset 0 1px 0 color-mix(in oklab, white 45%, transparent);
+  border: 1px solid color-mix(in oklab, var(--gold-bright) 70%, transparent);
+}
+
+@utility btn-gold-hover {
+  &:hover {
+    box-shadow:
+      0 16px 40px -8px color-mix(in oklab, var(--gold) 65%, transparent),
+      inset 0 1px 0 color-mix(in oklab, white 55%, transparent);
+    filter: brightness(1.06);
+  }
+}
+
+/* Deep blue section with a quiet radial gold glow */
+@utility navy-luxe {
+  background:
+    radial-gradient(60% 50% at 80% 0%, color-mix(in oklab, var(--gold) 14%, transparent), transparent 70%),
+    radial-gradient(50% 40% at 10% 100%, color-mix(in oklab, var(--navy-card) 60%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--navy), var(--navy-deep));
+}
+
+/* Hairline gold divider with a center gem */
+@utility gold-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
 
 @utility img-slot {

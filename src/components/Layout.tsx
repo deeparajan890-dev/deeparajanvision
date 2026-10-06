@@ -19,7 +19,7 @@ export function ReserveButton({ className = "", ghost = false }: { className?: s
       className={
         ghost
           ? `inline-flex min-h-12 items-center justify-center rounded-md border border-gold px-6 py-3 font-medium text-gold transition-all hover:-translate-y-0.5 hover:bg-gold/10 ${className}`
-          : `inline-flex min-h-12 items-center justify-center rounded-md bg-gold px-6 py-3 font-semibold text-navy shadow-lg transition-all hover:-translate-y-0.5 hover:bg-gold-soft ${className}`
+          : `btn-gold btn-gold-hover inline-flex min-h-12 items-center justify-center rounded-md px-6 py-3 font-semibold transition-all hover:-translate-y-0.5 ${className}`
       }
     >
       Reserve My Seat →

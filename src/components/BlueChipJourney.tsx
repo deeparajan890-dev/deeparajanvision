@@ -58,7 +58,7 @@ export function ProgramShowcase() {
 
 export function MethodologySection() {
   return (
-    <section className="jewel-stage text-cream">
+    <section className="jewel-stage border-t border-gold/10 text-cream">
       <div className="mx-auto max-w-[1120px] px-4 py-20 sm:px-6">
         <div className="text-center">
           <p className="gold-kicker"><span className="gold-kicker-line" />The methodology<span className="gold-kicker-line" /></p>

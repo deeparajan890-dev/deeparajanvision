@@ -11,3 +11,4 @@
 - [x] Add Income Path Bootcamps (monthly), GenAI Bootcamps (quarterly) and City and Coffee meetups (every 6 months) to Events.
 - [ ] Confirm remaining event details: durations, formats (online/in-person), audiences, dates and registration links — awaiting Deepa's details.
 - [x] Apply official six methodology steps and upload portrait, logo, and favicon.
+- [x] Follow the reference's Programs content sequence: introduction, methodology, tiers, events, FAQs.

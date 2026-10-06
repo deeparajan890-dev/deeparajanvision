@@ -69,6 +69,39 @@ export const FRAMEWORKS = [
   "Visibility Multiplier Flywheel™",
 ];
 
+export const METHODOLOGY_STEPS = [
+  {
+    number: "01",
+    title: "Reveal",
+    text: "Surface the experience, strengths and ambition that already make you valuable.",
+  },
+  {
+    number: "02",
+    title: "Reframe",
+    text: "Translate your career story into the language decision-makers understand quickly.",
+  },
+  {
+    number: "03",
+    title: "Position",
+    text: "Build a distinct market position around the problems you are trusted to solve.",
+  },
+  {
+    number: "04",
+    title: "Signal",
+    text: "Strengthen your profile, proof and visibility so the right people notice you.",
+  },
+  {
+    number: "05",
+    title: "Activate",
+    text: "Create focused conversations, applications and opportunities with an AI-enabled system.",
+  },
+  {
+    number: "06",
+    title: "Ascend",
+    text: "Convert momentum into a stronger role, greater influence and long-term career power.",
+  },
+];
+
 export const PROGRAMS = [
   {
     name: "BlueChip Career Launchpad",

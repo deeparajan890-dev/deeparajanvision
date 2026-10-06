@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Menu, MessageCircle, X } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
+import { Button } from "@/components/ui/button";
 import { DISCLAIMER, LINKS, PIXEL_ID, SITE, trackCTA } from "@/content";
 
 const NAV = [
@@ -45,7 +46,8 @@ function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-cream/10 bg-navy-deep/95 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-[1120px] items-center justify-between px-4 sm:px-6">
-        <Link to="/" className="group">
+        <Link to="/" className="group flex items-center gap-3" aria-label="Deepa Rajan home">
+          <span className="logo-slot flex h-9 w-9 items-center justify-center rounded-full font-serif text-sm font-bold text-gold">DR</span>
           <span className="font-serif text-xl font-bold text-cream">Deepa <span className="font-medium text-cream/45">Rajan</span></span>
         </Link>
         <nav className="hidden items-center gap-8 md:flex">
@@ -61,13 +63,15 @@ function Header() {
           ))}
           <ReserveButton className="min-h-10 px-4 py-2 text-sm" />
         </nav>
-        <button
-          className="flex min-h-12 min-w-12 items-center justify-center text-cream md:hidden"
+        <Button
+          variant="ghost"
+          size="icon"
+          className="min-h-12 min-w-12 text-cream hover:bg-cream/10 hover:text-gold md:hidden"
           onClick={() => setOpen(!open)}
           aria-label="Toggle menu"
         >
           {open ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        </Button>
       </div>
       {open && (
         <nav className="border-t border-gold/20 bg-navy px-4 py-4 md:hidden">

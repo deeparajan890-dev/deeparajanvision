@@ -63,7 +63,7 @@ function Programs() {
                   <span className="text-[10px] font-bold uppercase text-gold/80">{step.phase}</span>
                   <span className={`whitespace-nowrap ${i === 1 ? "text-base font-semibold text-cream" : "text-sm font-medium text-pearl/75"}`}>{step.label}</span>
                 </div>
-                {i < 2 && <ArrowRight aria-hidden="true" className="hidden w-5 shrink-0 text-gold/40 md:block" />}
+                {i < 2 && <ArrowRight aria-hidden="true" className="z-0 mx-1 hidden w-5 shrink-0 text-gold/40 md:block" />}
               </div>
             ))}
           </div>

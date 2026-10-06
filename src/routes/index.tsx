@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Play } from "lucide-react";
+import portraitAsset from "@/assets/deepa-rajan.png.asset.json";
+import { EventsSection, MethodologySection, ProgramShowcase } from "@/components/BlueChipJourney";
 import { DiagnosisButton, Layout, ReserveButton } from "@/components/Layout";
 import {
   Accordion,
@@ -7,7 +9,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { FRAMEWORKS, HERO, HOME_FAQ, LINKS, METHOD, METHODOLOGY_STEPS, PROGRAMS, RESULTS, SITE, STATS } from "@/content";
+import { FRAMEWORKS, HERO, HOME_FAQ, LINKS, METHOD, RESULTS, SITE, STATS } from "@/content";
 
 export const Route = createFileRoute("/")({
   component: Home,
@@ -69,7 +71,7 @@ function Home() {
     <Layout>
       {/* 1. Hero */}
       <section className="hero-stage overflow-hidden text-cream">
-        <div className="mx-auto grid min-h-[calc(100vh-4rem)] max-w-[1120px] items-center gap-14 px-4 py-16 sm:px-6 md:grid-cols-[1.12fr_0.88fr] md:py-20 lg:gap-24">
+        <div className="mx-auto grid min-h-[720px] max-w-[1120px] items-center gap-14 px-4 py-16 sm:px-6 md:grid-cols-[1.12fr_0.88fr] md:py-20 lg:gap-24">
           <div className="fade-in max-w-[650px]">
             <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-gold">
               <span className="h-px w-8 bg-gold" />
@@ -111,7 +113,7 @@ function Home() {
           <div className="fade-in relative mx-auto w-full max-w-[430px] md:mx-0 md:justify-self-end">
             <div className="absolute -left-5 top-10 h-[88%] w-px bg-gold/50" />
             <div className="absolute -left-5 top-10 h-px w-20 bg-gold/50" />
-            <div className="portrait-frame img-slot aspect-[4/5] text-lg">Portrait of Deepa Rajan</div>
+            <img src={portraitAsset.url} alt="Deepa Rajan, AI Career Strategist and Coach, at her desk" className="portrait-frame aspect-square w-full object-contain" fetchPriority="high" />
             <div className="absolute -bottom-5 right-0 max-w-[90%] border border-gold/50 bg-navy-deep px-5 py-3 text-right shadow-2xl">
               <p className="font-serif text-base font-semibold text-cream">{SITE.name}</p>
               <p className="mt-0.5 text-[10px] uppercase tracking-[0.18em] text-gold">{SITE.title}</p>
@@ -186,30 +188,7 @@ function Home() {
         </div>
       </section>
 
-      {/* 5. Methodology */}
-      <section className="jewel-stage overflow-hidden text-cream">
-        <div className="mx-auto max-w-[1120px] px-4 py-24 sm:px-6">
-          <div className="text-center">
-            <p className="gold-kicker justify-center"><span className="gold-kicker-line" />The methodology<span className="gold-kicker-line" /></p>
-            <h2 className="mx-auto mt-7 max-w-4xl font-serif text-4xl font-bold leading-tight sm:text-5xl">
-              The 6-Step <span className="text-gold">BlueChip Career</span> Framework
-            </h2>
-            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-pearl/65">
-              A recruiter-informed journey from hidden experience to visible, AI-enabled career authority.
-            </p>
-          </div>
-          <div className="mt-16 grid gap-px overflow-hidden rounded-md border border-gold/20 bg-gold/20 sm:grid-cols-2 lg:grid-cols-3">
-            {METHODOLOGY_STEPS.map((step) => (
-              <div key={step.number} className="dark-panel min-h-56 p-8">
-                <p className="font-serif text-4xl font-bold text-gold/45">{step.number}</p>
-                <h3 className="mt-6 font-serif text-2xl font-bold text-cream">{step.title}</h3>
-                <p className="mt-3 leading-relaxed text-pearl/65">{step.text}</p>
-              </div>
-            ))}
-          </div>
-          <p className="mt-10 text-center text-sm text-gold-soft">Powered by Persona · Positioning · Power</p>
-        </div>
-      </section>
+      <MethodologySection />
 
       {/* Human + AI */}
       <section className="navy-luxe text-cream">
@@ -238,39 +217,8 @@ function Home() {
         </div>
       </section>
 
-      {/* 6. Program ladder */}
-      <section className="bg-cream">
-        <div className="mx-auto max-w-[1120px] px-4 py-20 sm:px-6">
-          <SectionHeading title="Start where you are. Move faster when you are ready." />
-          <div className="relative mt-12 grid gap-6 md:grid-cols-3">
-            <div className="absolute left-0 right-0 top-1/2 hidden h-0.5 bg-gold/40 md:block" />
-            {PROGRAMS.map((p) => (
-              <div
-                key={p.name}
-                className="premium-panel relative rounded-md p-8 transition-all hover:-translate-y-1"
-              >
-                <h3 className="font-serif text-xl font-bold text-navy">{p.name}</h3>
-                <p className="mt-3 leading-relaxed text-navy/75">{p.tagline}</p>
-                <a
-                  href={LINKS[p.urlKey] || (p.urlKey === "LAUNCHPAD_URL" ? "/programs" : undefined)}
-                  className={`mt-6 inline-flex min-h-12 items-center justify-center rounded-md px-5 py-2.5 text-sm font-semibold transition-all hover:-translate-y-0.5 ${
-                    p.urlKey === "LAUNCHPAD_URL"
-                      ? "btn-gold btn-gold-hover"
-                      : "border border-navy/30 text-navy hover:border-gold hover:text-berry"
-                  } ${p.urlKey !== "LAUNCHPAD_URL" && !LINKS[p.urlKey] ? "hidden" : ""}`}
-                >
-                  {p.cta}
-                </a>
-              </div>
-            ))}
-          </div>
-          <p className="mt-10 text-center">
-            <Link to="/programs" className="font-medium text-berry underline-offset-4 hover:underline">
-              See all programs
-            </Link>
-          </p>
-        </div>
-      </section>
+      <ProgramShowcase />
+      <EventsSection />
 
       {/* 7. Verified results */}
       <section className="bg-pearl">
@@ -312,7 +260,7 @@ function Home() {
       {/* 9. Meet Deepa */}
       <section className="bg-cream">
         <div className="mx-auto grid max-w-[1120px] items-center gap-12 px-4 py-20 sm:px-6 md:grid-cols-2">
-          <div className="img-slot aspect-[4/5] rounded-lg text-lg">Portrait of Deepa Rajan</div>
+          <img src={portraitAsset.url} alt="Deepa Rajan at her desk" className="aspect-square w-full object-contain" loading="lazy" />
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-berry">Meet Deepa</p>
             <h2 className="mt-3 font-serif text-3xl font-bold text-navy sm:text-4xl">

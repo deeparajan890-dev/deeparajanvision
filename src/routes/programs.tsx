@@ -44,26 +44,20 @@ function Programs() {
             BlueChip <span className="text-gold">Programs</span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-pearl/65">
-            Start with clarity. Build your foundation. Move faster with a system and a tribe.
+            Your transformation journey: build your foundation with BlueChip Ascenders, then accelerate your next career chapter with BlueChip Apex Champions.
           </p>
         </div>
       </section>
 
-      <ProgramShowcase />
       <MethodologySection />
+      <ProgramShowcase />
       <EventsSection />
-
-      <section className="bg-pearl">
-        <div className="mx-auto flex max-w-[1120px] flex-col gap-6 px-4 py-12 sm:px-6 md:flex-row md:items-center md:justify-between">
-          <div><h2 className="font-serif text-2xl font-bold text-navy">Career Documents</h2><p className="mt-3 max-w-xl text-sm leading-relaxed text-navy/75">ATS-ready resumes and LinkedIn strategy for professionals across geographies.</p></div>
-          <Button asChild variant="outline" className="h-auto min-h-12 border-gold/40 px-6 py-3 text-navy"><Link to="/contact">Enquire</Link></Button>
-        </div>
-      </section>
 
       {/* FAQ */}
       <section className="bg-cream">
         <div className="mx-auto max-w-[800px] px-4 py-20 sm:px-6">
-          <h2 className="text-center font-serif text-3xl font-bold text-navy sm:text-4xl">Questions, answered.</h2>
+          <p className="gold-kicker"><span className="gold-kicker-line" />FAQ<span className="gold-kicker-line" /></p>
+          <h2 className="mt-6 text-center font-serif text-3xl font-bold text-navy sm:text-4xl">Frequently Asked Questions</h2>
           <Accordion type="single" collapsible className="mt-10">
             {PROGRAMS_FAQ.map((f, i) => (
               <AccordionItem key={f.q} value={`faq-${i}`} className="border-gold/30">
@@ -72,6 +66,13 @@ function Programs() {
               </AccordionItem>
             ))}
           </Accordion>
+        </div>
+      </section>
+
+      <section className="bg-pearl">
+        <div className="mx-auto flex max-w-[1120px] flex-col gap-6 px-4 py-12 sm:px-6 md:flex-row md:items-center md:justify-between">
+          <div><h2 className="font-serif text-2xl font-bold text-navy">Career Documents</h2><p className="mt-3 max-w-xl text-sm leading-relaxed text-navy/75">ATS-ready resumes and LinkedIn strategy for professionals across geographies.</p></div>
+          <Button asChild variant="outline" className="h-auto min-h-12 border-gold/40 px-6 py-3 text-navy"><Link to="/contact">Enquire</Link></Button>
         </div>
       </section>
     </Layout>

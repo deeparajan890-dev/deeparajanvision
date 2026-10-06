@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Layout, ReserveButton } from "@/components/Layout";
 import { ABOUT_STORY, TIMELINE, VALUES } from "@/content";
+import portraitAsset from "@/assets/deepa-rajan.png.asset.json";
 
 export const Route = createFileRoute("/about")({
   component: About,
@@ -38,7 +39,7 @@ function About() {
               The recruiter who now helps you stay irreplaceable.
             </h1>
           </div>
-          <div className="img-slot aspect-[4/5] rounded-lg text-lg">Portrait of Deepa Rajan</div>
+          <img src={portraitAsset.url} alt="Deepa Rajan at her desk" className="aspect-square w-full object-contain" />
         </div>
       </section>
 

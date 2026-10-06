@@ -285,6 +285,13 @@
   animation: fadeUp 0.7s ease both;
 }
 
+@layer base {
+  * { letter-spacing: 0 !important; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+}
+
 @keyframes fadeUp {
   from {
     opacity: 0;

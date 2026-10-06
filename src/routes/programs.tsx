@@ -18,7 +18,7 @@ export const Route = createFileRoute("/programs")({
       {
         name: "description",
         content:
-          "Explore BlueChip Ascenders, Apex Champions, the official six-step career framework and upcoming Career Launchpad events with Deepa Rajan.",
+          "Explore BlueChip Ascenders, Apex Champions, the official six-step career framework and upcoming events with Deepa Rajan.",
       },
       { property: "og:title", content: "BlueChip Programs & Events | Deepa Rajan" },
       {

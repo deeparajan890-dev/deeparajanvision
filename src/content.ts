@@ -5,14 +5,12 @@
 // ============================================================
 
 export const LINKS = {
-  LAUNCHPAD_URL: "", // BlueChip Career Launchpad registration
   DIAGNOSIS_URL: "", // Career Clarity Diagnosis
   DIAMOND_URL: "https://bluechipdiamondelite.lovable.app",
   ASCENDERS_URL: "",
   WHATSAPP_URL: "",
   CONTACT_EMAIL: "",
   FORM_WEBHOOK_URL: "",
-  NEXT_LAUNCHPAD_DATE: "", // e.g. "Monday, 12 October, 7:30 PM IST". Leave blank to hide.
   RESPONSE_TIME: "1 to 2 working days",
   LINKEDIN_URL: "",
   INSTAGRAM_URL: "",
@@ -127,16 +125,6 @@ export const PROGRAMS = [
 
 export const EVENTS = [
   {
-    name: "BlueChip Career Launchpad",
-    text: "A live session to explore your market value, positioning and next career move.",
-    date: LINKS.NEXT_LAUNCHPAD_DATE,
-    frequency: "",
-    duration: "",
-    mode: "Live session",
-    audience: "Mid-to-senior professionals",
-    url: LINKS.LAUNCHPAD_URL,
-  },
-  {
     name: "Income Path Bootcamp",
     text: "A bootcamp focused on building and growing the income side of your career.",
     date: "",
@@ -182,7 +170,7 @@ export const HOME_FAQ = [
   },
   {
     q: "Where do I start?",
-    a: "With the BlueChip Career Launchpad or the Career Clarity Diagnosis.",
+    a: "With the Career Clarity Diagnosis, or one of the BlueChip programs.",
   },
   {
     q: "Do you guarantee a job or a hike?",
@@ -205,7 +193,7 @@ export const HOME_FAQ = [
 export const PROGRAMS_FAQ = [
   {
     q: "Which program is right for me?",
-    a: "Choose BlueChip Ascenders to build your foundation, or BlueChip Apex Champions for supported implementation. You can also begin with a Career Launchpad event.",
+    a: "Choose BlueChip Ascenders to build your foundation, or BlueChip Apex Champions for supported implementation.",
   },
   {
     q: "What if I am unsure?",

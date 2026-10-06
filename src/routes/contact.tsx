@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { MessageCircle } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Layout } from "@/components/Layout";
+import { Button } from "@/components/ui/button";
 import { LINKS } from "@/content";
 
 export const Route = createFileRoute("/contact")({
@@ -72,7 +73,7 @@ function Contact() {
         </div>
       </section>
 
-      <section className="bg-cream">
+      <section className="bg-pearl">
         <div className="mx-auto grid max-w-[1120px] gap-12 px-4 py-20 sm:px-6 md:grid-cols-2">
           {/* Left: direct channels */}
           <div>
@@ -114,7 +115,7 @@ function Contact() {
           </div>
 
           {/* Right: form */}
-          <div className="rounded-lg border border-gold/30 bg-white p-8 shadow-sm">
+          <div className="premium-panel rounded-md p-8">
             {sent ? (
               <div className="flex h-full flex-col items-center justify-center text-center">
                 <h2 className="font-serif text-2xl font-bold text-navy">Thank you.</h2>
@@ -159,7 +160,7 @@ function Contact() {
                   <textarea id="message" name="message" required rows={4} className={inputCls} />
                 </div>
                 <label className="flex items-start gap-3 text-sm text-navy/75">
-                  <input type="checkbox" required className="mt-1 h-4 w-4 accent-[#C9A24D]" />
+                  <input type="checkbox" required className="mt-1 h-4 w-4 accent-gold" />
                   <span>
                     I agree to be contacted about my enquiry.
                     {LINKS.PRIVACY_URL && (
@@ -174,13 +175,13 @@ function Contact() {
                     )}
                   </span>
                 </label>
-                <button
+                <Button
                   type="submit"
                   disabled={sending}
-                  className="min-h-12 btn-gold btn-gold-hover rounded-md px-6 py-3 font-semibold transition-all hover:-translate-y-0.5 disabled:opacity-60"
+                  className="btn-gold btn-gold-hover min-h-12 rounded-md px-6 py-3 font-semibold transition-all hover:-translate-y-0.5 disabled:opacity-60"
                 >
                   {sending ? "Sending…" : "Send message"}
-                </button>
+                </Button>
               </form>
             )}
           </div>

@@ -43,7 +43,7 @@ function About() {
       </section>
 
       {/* Story in four beats */}
-      <section className="bg-white">
+      <section className="bg-cream">
         <div className="mx-auto max-w-[800px] px-4 py-20 sm:px-6">
           {ABOUT_STORY.map((b, i) => (
             <div key={b.heading} className="border-l-2 border-gold py-8 pl-8 first:pt-0 last:pb-0">
@@ -57,7 +57,7 @@ function About() {
       </section>
 
       {/* Career timeline */}
-      <section className="bg-cream">
+      <section className="bg-pearl">
         <div className="mx-auto max-w-[800px] px-4 py-20 sm:px-6">
           <h2 className="text-center font-serif text-3xl font-bold text-navy sm:text-4xl">The career behind the coach</h2>
           <div className="mt-12 grid gap-0">
@@ -89,12 +89,12 @@ function About() {
       </section>
 
       {/* Values */}
-      <section className="bg-white">
+      <section className="bg-cream">
         <div className="mx-auto max-w-[1120px] px-4 py-20 sm:px-6">
           <h2 className="text-center font-serif text-3xl font-bold text-navy sm:text-4xl">What I stand for</h2>
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {VALUES.map((v) => (
-              <div key={v.title} className="rounded-lg border border-gold/30 bg-cream p-8 text-center">
+              <div key={v.title} className="premium-panel rounded-md p-8 text-center">
                 <h3 className="font-serif text-2xl font-bold text-berry">{v.title}</h3>
                 <p className="mt-4 leading-relaxed text-navy/75">{v.text}</p>
               </div>
@@ -104,7 +104,7 @@ function About() {
       </section>
 
       {/* CTA */}
-      <section className="bg-gradient-to-br from-navy via-navy-deep to-navy-card text-cream">
+      <section className="jewel-stage text-cream">
         <div className="mx-auto max-w-[800px] px-4 py-20 text-center sm:px-6">
           <h2 className="font-serif text-3xl font-bold sm:text-4xl">Ready to become irreplaceable?</h2>
           <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">

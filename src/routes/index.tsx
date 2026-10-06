@@ -7,7 +7,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { FRAMEWORKS, HERO, HOME_FAQ, LINKS, METHOD, PROGRAMS, RESULTS, SITE, STATS } from "@/content";
+import { FRAMEWORKS, HERO, HOME_FAQ, LINKS, METHOD, METHODOLOGY_STEPS, PROGRAMS, RESULTS, SITE, STATS } from "@/content";
 
 export const Route = createFileRoute("/")({
   component: Home,
@@ -133,7 +133,7 @@ function Home() {
       </section>
 
       {/* 2. Trust strip */}
-      <section className="bg-cream">
+      <section className="bg-pearl">
         <div className="mx-auto grid max-w-[1120px] gap-6 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
           {STATS.map((s) => (
             <div key={s} className="flex items-start gap-3">
@@ -145,7 +145,7 @@ function Home() {
       </section>
 
       {/* 3. The shift */}
-      <section className="bg-white">
+      <section className="bg-cream">
         <div className="mx-auto max-w-[800px] px-4 py-20 sm:px-6">
           <SectionHeading title="The market changed. The rules of being valuable changed with it." />
           <p className="mt-8 text-center text-lg leading-relaxed text-navy/80">
@@ -158,14 +158,14 @@ function Home() {
       </section>
 
       {/* 4. The BlueChip Method */}
-      <section className="bg-cream">
+      <section className="bg-pearl">
         <div className="mx-auto max-w-[1120px] px-4 py-20 sm:px-6">
           <SectionHeading eyebrow="The BlueChip Method" title="Persona. Positioning. Power." />
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {METHOD.map((m) => (
               <div
                 key={m.title}
-                className="rounded-lg border border-gold/30 bg-white p-8 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg"
+                className="premium-panel rounded-md p-8 transition-all hover:-translate-y-1"
               >
                 <h3 className="font-serif text-2xl font-bold text-navy">{m.title}</h3>
                 <span className="mt-2 block h-0.5 w-10 bg-gold" />
@@ -177,7 +177,7 @@ function Home() {
             {FRAMEWORKS.map((f) => (
               <span
                 key={f}
-                className="rounded-full border border-berry/30 bg-white px-4 py-2 text-sm font-medium text-berry"
+                className="rounded-full border border-gold/35 bg-cream px-4 py-2 text-sm font-medium text-berry"
               >
                 {f}
               </span>
@@ -186,7 +186,32 @@ function Home() {
         </div>
       </section>
 
-      {/* 5. Human + AI */}
+      {/* 5. Methodology */}
+      <section className="jewel-stage overflow-hidden text-cream">
+        <div className="mx-auto max-w-[1120px] px-4 py-24 sm:px-6">
+          <div className="text-center">
+            <p className="gold-kicker justify-center"><span className="gold-kicker-line" />The methodology<span className="gold-kicker-line" /></p>
+            <h2 className="mx-auto mt-7 max-w-4xl font-serif text-4xl font-bold leading-tight sm:text-5xl">
+              The 6-Step <span className="text-gold">BlueChip Career</span> Framework
+            </h2>
+            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-pearl/65">
+              A recruiter-informed journey from hidden experience to visible, AI-enabled career authority.
+            </p>
+          </div>
+          <div className="mt-16 grid gap-px overflow-hidden rounded-md border border-gold/20 bg-gold/20 sm:grid-cols-2 lg:grid-cols-3">
+            {METHODOLOGY_STEPS.map((step) => (
+              <div key={step.number} className="dark-panel min-h-56 p-8">
+                <p className="font-serif text-4xl font-bold text-gold/45">{step.number}</p>
+                <h3 className="mt-6 font-serif text-2xl font-bold text-cream">{step.title}</h3>
+                <p className="mt-3 leading-relaxed text-pearl/65">{step.text}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-10 text-center text-sm text-gold-soft">Powered by Persona · Positioning · Power</p>
+        </div>
+      </section>
+
+      {/* Human + AI */}
       <section className="navy-luxe text-cream">
         <div className="mx-auto max-w-[1120px] px-4 py-20 sm:px-6">
           <SectionHeading dark title="AI gives you speed. You give it meaning." />
@@ -214,7 +239,7 @@ function Home() {
       </section>
 
       {/* 6. Program ladder */}
-      <section className="bg-white">
+      <section className="bg-cream">
         <div className="mx-auto max-w-[1120px] px-4 py-20 sm:px-6">
           <SectionHeading title="Start where you are. Move faster when you are ready." />
           <div className="relative mt-12 grid gap-6 md:grid-cols-3">
@@ -222,7 +247,7 @@ function Home() {
             {PROGRAMS.map((p) => (
               <div
                 key={p.name}
-                className="relative rounded-lg border border-gold/30 bg-cream p-8 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg"
+                className="premium-panel relative rounded-md p-8 transition-all hover:-translate-y-1"
               >
                 <h3 className="font-serif text-xl font-bold text-navy">{p.name}</h3>
                 <p className="mt-3 leading-relaxed text-navy/75">{p.tagline}</p>
@@ -248,12 +273,12 @@ function Home() {
       </section>
 
       {/* 7. Verified results */}
-      <section className="bg-cream">
+      <section className="bg-pearl">
         <div className="mx-auto max-w-[1120px] px-4 py-20 sm:px-6">
           <SectionHeading title="Real people. Meaningful momentum." />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {RESULTS.map((r) => (
-              <div key={r.name} className="rounded-lg border border-gold/30 bg-white p-6 text-center shadow-sm">
+              <div key={r.name} className="premium-panel rounded-md p-6 text-center">
                 <div className="img-slot mx-auto aspect-square w-24 rounded-full text-xs">Photo</div>
                 <p className="mt-5 font-serif text-2xl font-bold text-berry">{r.result}</p>
                 <p className="mt-1 text-sm text-navy/70">{r.context}</p>
@@ -285,7 +310,7 @@ function Home() {
       )}
 
       {/* 9. Meet Deepa */}
-      <section className="bg-white">
+      <section className="bg-cream">
         <div className="mx-auto grid max-w-[1120px] items-center gap-12 px-4 py-20 sm:px-6 md:grid-cols-2">
           <div className="img-slot aspect-[4/5] rounded-lg text-lg">Portrait of Deepa Rajan</div>
           <div>
@@ -310,7 +335,7 @@ function Home() {
       </section>
 
       {/* 10. FAQ */}
-      <section className="bg-cream">
+      <section className="bg-pearl">
         <div className="mx-auto max-w-[800px] px-4 py-20 sm:px-6">
           <SectionHeading title="Questions, answered." />
           <Accordion type="single" collapsible className="mt-10">
@@ -325,7 +350,7 @@ function Home() {
       </section>
 
       {/* 11. Final CTA */}
-      <section className="bg-gradient-to-br from-navy via-navy-deep to-navy-card text-cream">
+      <section className="jewel-stage text-cream">
         <div className="mx-auto max-w-[800px] px-4 py-24 text-center sm:px-6">
           <h2 className="font-serif text-3xl font-bold leading-tight sm:text-5xl">
             Your experience is strong. Make it impossible to overlook.

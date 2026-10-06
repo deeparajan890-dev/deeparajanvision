@@ -36,13 +36,13 @@ function Stories() {
         </div>
       </section>
 
-      <section className="bg-cream">
+      <section className="bg-pearl">
         <div className="mx-auto max-w-[1120px] px-4 py-20 sm:px-6">
           <div className="grid gap-6 sm:grid-cols-2">
             {RESULTS.map((r) => (
               <div
                 key={r.name}
-                className="rounded-lg border border-gold/30 bg-white p-8 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg"
+                className="premium-panel rounded-md p-8 transition-all hover:-translate-y-1"
               >
                 <div className="flex items-center gap-5">
                   <div className="img-slot h-20 w-20 shrink-0 rounded-full text-xs">Photo</div>
@@ -62,7 +62,7 @@ function Stories() {
         </div>
       </section>
 
-      <section className="bg-gradient-to-br from-navy via-navy-deep to-navy-card text-cream">
+      <section className="jewel-stage text-cream">
         <div className="mx-auto max-w-[800px] px-4 py-20 text-center sm:px-6">
           <h2 className="font-serif text-3xl font-bold sm:text-4xl">Your story could be next.</h2>
           <ReserveButton className="mt-8" />

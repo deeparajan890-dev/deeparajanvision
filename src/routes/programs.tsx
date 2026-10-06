@@ -44,25 +44,26 @@ function Programs() {
   return (
     <Layout>
       {/* Hero */}
-      <section className="navy-luxe text-cream">
-        <div className="mx-auto max-w-[800px] px-4 py-20 text-center sm:px-6">
-          <h1 className="font-serif text-4xl font-bold leading-tight sm:text-5xl">
-            Programs built for professionals who want to move.
+      <section className="jewel-stage min-h-[510px] text-cream">
+        <div className="mx-auto max-w-[900px] px-4 pb-24 pt-32 text-center sm:px-6">
+          <p className="gold-kicker justify-center"><span className="gold-kicker-line" />Programs<span className="gold-kicker-line" /></p>
+          <h1 className="mt-7 font-serif text-4xl font-bold leading-tight sm:text-6xl">
+            Your <span className="text-gold">Transformation</span> Journey
           </h1>
-          <p className="mt-6 text-lg text-cream/80">
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-pearl/65">
             Start with clarity. Build your foundation. Move faster with a system and a tribe.
           </p>
         </div>
       </section>
 
       {/* Ladder */}
-      <section className="bg-white">
+      <section className="bg-cream">
         <div className="mx-auto max-w-[900px] px-4 py-20 sm:px-6">
           <div className="grid gap-8">
             {PROGRAMS.map((p, i) => (
               <div
                 key={p.name}
-                className="rounded-lg border border-gold/30 bg-cream p-8 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg sm:p-10"
+                className="premium-panel rounded-md p-8 transition-all hover:-translate-y-1 sm:p-10"
               >
                 <div className="flex items-start gap-5">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold font-serif text-lg font-bold text-navy">
@@ -103,7 +104,7 @@ function Programs() {
             ))}
 
             {/* Career Documents */}
-            <div className="rounded-lg border border-dashed border-navy/25 bg-white p-8">
+            <div className="rounded-md border border-dashed border-gold/45 bg-pearl p-8">
               <h2 className="font-serif text-xl font-bold text-navy">Career Documents</h2>
               <p className="mt-2 text-sm leading-relaxed text-navy/75">
                 ATS-ready resumes and LinkedIn strategy for professionals across geographies.
@@ -120,11 +121,11 @@ function Programs() {
       </section>
 
       {/* Comparison table */}
-      <section className="bg-cream">
+      <section className="bg-pearl">
         <div className="mx-auto max-w-[1120px] px-4 py-20 sm:px-6">
           <h2 className="text-center font-serif text-3xl font-bold text-navy sm:text-4xl">Compare the ladder</h2>
           <div className="mt-10 overflow-x-auto">
-            <table className="w-full min-w-[640px] border-collapse overflow-hidden rounded-lg bg-white text-left text-sm shadow-sm">
+            <table className="w-full min-w-[640px] border-collapse overflow-hidden rounded-md bg-cream text-left text-sm shadow-sm">
               <thead>
                 <tr className="bg-navy text-cream">
                   <th className="p-4 font-serif" />
@@ -151,7 +152,7 @@ function Programs() {
       </section>
 
       {/* FAQ */}
-      <section className="bg-white">
+      <section className="bg-cream">
         <div className="mx-auto max-w-[800px] px-4 py-20 sm:px-6">
           <h2 className="text-center font-serif text-3xl font-bold text-navy sm:text-4xl">Questions, answered.</h2>
           <Accordion type="single" collapsible className="mt-10">

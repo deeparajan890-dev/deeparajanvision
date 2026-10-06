@@ -126,7 +126,7 @@ function Programs() {
           <div className="mt-10 overflow-x-auto">
             <table className="w-full min-w-[640px] border-collapse overflow-hidden rounded-lg bg-white text-left text-sm shadow-sm">
               <thead>
-                <tr className="navy-luxe text-cream">
+                <tr className="bg-navy text-cream">
                   <th className="p-4 font-serif" />
                   <th className="p-4 font-serif">Career Launchpad</th>
                   <th className="p-4 font-serif">Ascenders</th>

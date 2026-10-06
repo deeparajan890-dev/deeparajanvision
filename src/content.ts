@@ -136,6 +136,36 @@ export const EVENTS = [
     audience: "Mid-to-senior professionals",
     url: LINKS.LAUNCHPAD_URL,
   },
+  {
+    name: "Income Path Bootcamp",
+    text: "A bootcamp focused on building and growing the income side of your career.",
+    date: "",
+    frequency: "Monthly",
+    duration: "",
+    mode: "",
+    audience: "",
+    url: "",
+  },
+  {
+    name: "GenAI Bootcamp",
+    text: "An intensive sprint on using Generative AI to sharpen your professional edge.",
+    date: "",
+    frequency: "Quarterly",
+    duration: "",
+    mode: "",
+    audience: "",
+    url: "",
+  },
+  {
+    name: "City and Coffee Meetup",
+    text: "An in-person gathering of the BlueChip community to connect and share career wins.",
+    date: "",
+    frequency: "Every 6 months",
+    duration: "",
+    mode: "",
+    audience: "",
+    url: "",
+  },
 ];
 
 export const RESULTS = [

@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { BadgeCheck, Play, Star } from "lucide-react";
+import { BadgeCheck, Play, Quote } from "lucide-react";
 import { Layout, ReserveButton } from "@/components/Layout";
 import { RESULTS, TESTIMONIAL_VIDEOS } from "@/content";
 
@@ -26,63 +26,61 @@ export const Route = createFileRoute("/stories")({
   }),
 });
 
-function Stars() {
-  return (
-    <div className="flex gap-1">
-      {Array.from({ length: 5 }).map((_, i) => (
-        <Star key={i} aria-hidden="true" size={18} className="fill-gold text-gold" />
-      ))}
-    </div>
-  );
-}
-
 function Stories() {
   const videos = TESTIMONIAL_VIDEOS.filter((v) => v.url);
+  const stories = RESULTS.filter((r, i, all) =>
+    all.findIndex((person) => person.name.trim().toLowerCase() === r.name.trim().toLowerCase()) === i,
+  );
   return (
     <Layout>
       {/* Hero */}
-      <section className="jewel-stage text-cream">
-        <div className="mx-auto max-w-[800px] px-4 py-20 text-center sm:px-6">
+      <section className="bg-ink text-cream">
+        <div className="mx-auto max-w-[1120px] px-4 pb-10 pt-16 sm:px-6 sm:pt-20">
           <p className="gold-kicker justify-center"><span className="gold-kicker-line" />Success Stories<span className="gold-kicker-line" /></p>
-          <h1 className="mt-7 font-serif text-4xl font-bold leading-tight sm:text-6xl">
+          <h1 className="mt-6 text-center font-serif text-4xl font-bold leading-tight sm:text-5xl">
             What They <span className="text-gold">Say</span>
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-pearl/70">
-            Real people. Meaningful momentum. Verified results from BlueChip members coached by Deepa Rajan.
+          <p className="mx-auto mt-4 max-w-2xl text-center text-base leading-relaxed text-pearl/70">
+            Real people. Real career milestones. Stories from the BlueChip community.
           </p>
         </div>
       </section>
 
       {/* Testimonial cards */}
       <section className="bg-ink text-cream">
-        <div className="mx-auto max-w-[1120px] px-4 py-20 sm:px-6">
-          <div className="grid gap-6 md:grid-cols-2">
-            {RESULTS.map((r) => (
+        <div className="mx-auto max-w-[1120px] px-4 pb-16 sm:px-6 sm:pb-20">
+          <div className="grid gap-5 md:grid-cols-2">
+            {stories.map((r) => (
               <article
                 key={r.name}
-                className="dark-panel flex flex-col rounded-md p-7 transition-all duration-300 hover:-translate-y-1 hover:border-gold/50"
+                className="flex min-h-[242px] flex-col rounded-lg border border-pearl/10 bg-plum/20 p-6 transition-colors duration-300 hover:border-gold/40 sm:p-8"
               >
-                <Stars />
-                <p className="mt-5 font-serif text-3xl font-bold text-gold">{r.result}</p>
-                <p className="mt-1 text-sm italic leading-relaxed text-pearl/70">{r.context}</p>
-                {r.quote && <p className="mt-4 leading-relaxed text-pearl/75">“{r.quote}”</p>}
-                <div className="mt-6 flex items-center gap-3 border-t border-gold/15 pt-5">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-navy-card font-serif text-lg font-bold text-gold">
+                <div className="flex items-center gap-3 text-gold">
+                  <Quote aria-hidden="true" size={23} />
+                  <span className="text-xs font-semibold uppercase">Career milestone</span>
+                </div>
+                {r.quote ? (
+                  <blockquote className="mb-7 mt-5 text-lg italic leading-relaxed text-cream">“{r.quote}”</blockquote>
+                ) : (
+                  <p className="mb-7 mt-5 text-lg italic leading-relaxed text-cream">{r.story}</p>
+                )}
+                <div className="mt-auto flex items-center gap-3">
+                  <div aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-pearl/10 text-sm font-semibold text-gold">
                     {r.name.charAt(0)}
                   </div>
                   <div>
-                    <p className="flex items-center gap-1.5 text-sm font-semibold text-cream">
+                    <h2 className="flex flex-wrap items-center gap-1.5 text-base font-semibold text-cream">
                       {r.name}
                       <BadgeCheck aria-label="Verified" size={16} className="text-gold" />
-                    </p>
+                    </h2>
                     {r.city && <p className="text-sm text-pearl/60">{r.city}</p>}
                   </div>
                 </div>
               </article>
             ))}
           </div>
-          <p className="mt-10 text-center text-xs text-pearl/50">
-            Individual results. Not typical. See disclaimer below.
+          <p className="mt-8 text-center text-xs leading-relaxed text-pearl/60">
+            Career milestones summarised from member results, not direct quotes. Individual outcomes are not typical or guaranteed.
           </p>
         </div>
       </section>

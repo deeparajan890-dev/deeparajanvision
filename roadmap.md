@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Match Success Stories to the supplied card reference using factual narratives and one card per person.
+- [ ] Add testimonial videos and approved client quotes — awaiting Deepa's videos and wording.
+
 - [x] Recreate the site with the uploaded reference's premium dark-blue, gold, and purple-toned visual style.
 - [x] Add richer colour variations across the homepage and main pages without changing the BlueChip brand offer.
 - [x] Use Deepa's supplied portrait and BlueChipCareer logo, including the favicon.

@@ -171,10 +171,10 @@ export const EVENTS = [
 ];
 
 export const RESULTS = [
-  { name: "Harshvardhan Patel", result: "225% hike", context: "in 32 days", quote: "", city: "" },
-  { name: "Abhinay Shanmukh", result: "103% hike", context: "in 45 days. Oracle to JP Morgan.", quote: "", city: "" },
-  { name: "Jignesh Lukka", result: "56% hike", context: "and a Director promotion", quote: "", city: "" },
-  { name: "Manogna Prizzy", result: "3 interviews", context: "in 2 weeks", quote: "", city: "" },
+  { name: "Harshvardhan Patel", result: "225% hike", context: "in 32 days", story: "A 225% salary hike in 32 days — a significant step forward in his career.", quote: "", city: "" },
+  { name: "Abhinay Shanmukh", result: "103% hike", context: "in 45 days. Oracle to JP Morgan.", story: "From Oracle to JP Morgan in 45 days, with a 103% salary hike.", quote: "", city: "" },
+  { name: "Jignesh Lukka", result: "56% hike", context: "and a Director promotion", story: "A promotion to Director, alongside a 56% salary hike — progress in both responsibility and compensation.", quote: "", city: "" },
+  { name: "Manogna Prizzy", result: "3 interviews", context: "in 2 weeks", story: "Three interviews in two weeks — meaningful momentum in her job search.", quote: "", city: "" },
 ];
 
 // Testimonial videos — fill in as they become available.
